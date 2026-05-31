@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civil Rights Complaint Template — 42 U.S.C. § 1983</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9dd;
+    --paper-2:#e6dfcf;
+    --ink:#15140f;
+    --ink-soft:#2a2820;
+    --muted:#6b6253;
+    --blood:#8a1c0f;
+    --redshade:#5e1209;
+    --rule:#15140f;
+    --grid:rgba(21,20,15,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:32px 32px;
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    font-optical-sizing:auto;
+    font-size:1.12rem;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative;z-index:2;max-width:48rem;margin:0 auto;padding:0 1.5rem 6rem;}
+
+  /* masthead */
+  .masthead{border-top:6px solid var(--ink);padding:1.4rem 0 1rem;margin-top:1.6rem;}
+  .kicker{
+    font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--blood);font-weight:600;
+    display:flex;align-items:center;gap:.85rem;
+  }
+  .kicker::after{content:"";flex:1;height:1px;background:var(--blood);opacity:.5;}
+  h1{
+    font-family:"Newsreader",serif;font-weight:600;font-style:italic;
+    font-size:clamp(2.2rem,6vw,3.4rem);line-height:1;letter-spacing:-.02em;margin:1.1rem 0 0;
+  }
+  .deck{
+    font-family:"Newsreader",serif;font-style:italic;font-size:1.2rem;line-height:1.45;
+    color:var(--ink-soft);margin:1.3rem 0 0;max-width:36rem;
+    border-left:3px solid var(--blood);padding-left:1.1rem;
+  }
+  .byline{
+    display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.6rem;padding:.8rem 0;
+    border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+    font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);
+  }
+
+  /* controls */
+  .controls{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.6rem 0 0;}
+  .btn{
+    font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+    background:var(--ink);color:var(--paper);border:1px solid var(--ink);
+    padding:.65rem 1.1rem;
+  }
+  .btn:hover{background:var(--blood);border-color:var(--blood);}
+  .btn.ghost{background:transparent;color:var(--ink);}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper);}
+
+  /* warning band */
+  .warn{
+    margin:1.8rem 0 0;padding:1.2rem 1.3rem;background:var(--ink);color:var(--paper);
+    border-left:6px solid var(--blood);
+  }
+  .warn .lbl{
+    font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.28em;
+    text-transform:uppercase;color:#d8d0bf;display:block;margin-bottom:.5rem;
+  }
+  .warn p{font-family:"Newsreader",serif;font-style:italic;font-size:1.02rem;line-height:1.45;margin:0;color:var(--paper);}
+
+  article{margin-top:2.4rem;}
+  article p{margin:0 0 1rem;}
+  h2{
+    font-family:"Newsreader",serif;font-weight:600;font-style:italic;
+    font-size:1.55rem;line-height:1.1;margin:2.6rem 0 .8rem;
+    padding-top:1.1rem;border-top:1px solid var(--rule);
+  }
+  h3{
+    font-family:"JetBrains Mono",monospace;font-size:.82rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--blood);margin:1.8rem 0 .6rem;
+  }
+  strong{font-weight:700;}
+  em{font-style:italic;}
+  ul,ol{padding-left:1.4rem;margin:0 0 1rem;}
+  li{margin-bottom:.5rem;}
+
+  .note{
+    font-family:"Newsreader",serif;font-style:italic;color:var(--redshade);
+    background:rgba(138,28,15,.06);border-left:3px solid var(--blood);
+    padding:.7rem 1rem;margin:1rem 0;font-size:1rem;line-height:1.45;
+  }
+  .note .tag{
+    font-family:"JetBrains Mono",monospace;font-style:normal;font-size:.62rem;
+    font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--blood);
+    display:block;margin-bottom:.35rem;
+  }
+
+  pre{
+    font-family:"JetBrains Mono",monospace;font-size:.78rem;line-height:1.5;
+    background:#f6f2e8;border:1px solid var(--rule);padding:1rem;overflow-x:auto;
+    white-space:pre;margin:1rem 0;color:var(--ink);
+  }
+  code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:#f6f2e8;padding:.05em .3em;}
+  pre code{background:none;padding:0;}
+
+  .auth{font-family:"Newsreader",serif;font-size:.98rem;line-height:1.5;}
+  .auth li{margin-bottom:.55rem;}
+  .auth em{font-style:italic;}
+
+  .colophon{
+    margin-top:3rem;padding-top:1.2rem;border-top:6px double var(--ink);
+    font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);line-height:1.8;
+  }
+
+  @media (max-width:560px){ body{font-size:1.04rem;} pre{font-size:.7rem;} }
+
+  /* PRINT: clean black-on-white fill-in copy */
+  @media print{
+    :root{--paper:#fff;--ink:#000;--muted:#333;--blood:#000;}
+    body{background:#fff;background-image:none;font-size:11pt;line-height:1.38;color:#000;}
+    body::before{display:none;}
+    .controls,.warn{display:none;}
+    .wrap{max-width:100%;padding:0;}
+    h2{border-top:1px solid #000;}
+    h3{color:#000;}
+    .note{background:none;border-left:2px solid #000;color:#000;}
+    .note .tag{color:#000;}
+    pre{background:#fff;border:1px solid #000;}
+    code{background:none;}
+    a{color:#000;}
+    .colophon{border-top:2px solid #000;}
+    h2,h3{page-break-after:avoid;}
+    pre{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">The Carceral Economy &nbsp;&middot;&nbsp; The Remedy</div>
+    <h1>Civil Rights Complaint Template</h1>
+    <p class="deck">A fill-in-the-blank federal complaint under 42 U.S.C. § 1983, built to survive the doctrines that kill these cases. For any person fighting the extraction of contact and money from the incarcerated and the people who love them.</p>
+    <div class="byline">
+      <span>42 U.S.C. § 1983</span>
+      <span>Template &middot; Not legal advice</span>
+      <span>May 30, 2026</span>
+    </div>
+    <div class="controls">
+      <a class="btn ghost" href="index.html">&larr; The full set</a>
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn ghost" id="copyBtn">Copy full text</button>
+    </div>
+  </header>
+
+  <div class="warn">
+    <span class="lbl">Read first</span>
+    <p>This is a skeleton, not a finished filing and not legal advice. Brackets [ ] mark what you must supply. Italic notes are drafting instructions: delete them before filing. Confirm current circuit law and your district's local rules before you sign anything. The doctrine here was current as of May 2026 and can change. You are responsible for what you file.</p>
+  </div>
+
+  <article id="doc">
+
+    <h2>Why this template is built the way it is</h2>
+    <p>Three things kill these cases. This skeleton is built to survive all three.</p>
+
+    <h3>1 — The Arsberry problem</h3>
+    <p><em>Arsberry v. Illinois</em>, 244 F.3d 558 (7th Cir. 2001), held that a high per-minute phone rate is a "functional tax," not a First Amendment injury. If you plead "the rates are too high," you lose on the merits. <strong>So this complaint does not attack the price.</strong> It attacks the <em>total deprivation of any affordable channel of contact</em> and the <em>taking and forfeiture of money already paid</em> — deposits seized, balances zeroed, funds kept after a rejected message. Those are different rights Arsberry never reached.</p>
+
+    <h3>2 — The Monell problem</h3>
+    <p>A county is liable only for its <em>own policy</em>, not for what a contractor did. The fix: plead the <strong>exclusive franchise/commission contract itself as the official policy</strong> — a written instrument adopted by the governing body. That skips the "pattern and practice" swamp entirely. The contract IS the policy.</p>
+
+    <h3>3 — The capacity problem</h3>
+    <p>In some states the sheriff is a <strong>state</strong> actor for jail operations (<em>McMillian v. Monroe County</em>, 520 U.S. 781 (1997)), which defeats county Monell liability and raises Eleventh Amendment immunity. The fix is a <strong>defendant matrix</strong> (Section II): plead the County when the sheriff is a county policymaker for jail administration; plead the governing board by ratification, the official individually, and <em>Ex parte Young</em> prospective relief when the sheriff is a state actor.</p>
+
+    <div class="note"><span class="tag">Court's own warning</span>Do not dump every Monell theory into one generic block. Pick the theory your facts support — here, express policy, with ratification pleaded as a clearly labeled alternative — and plead it cleanly.</div>
+
+    <h2>Section I — Caption</h2>
+<pre><code>                  UNITED STATES DISTRICT COURT
+              FOR THE [____________] DISTRICT OF [STATE]
+                       [___________] DIVISION
+
+[PLAINTIFF NAME], [and [SECOND PLAINTIFF NAME],]   §
+                                                    §
+            Plaintiff[s],                           §
+                                                    §
+      v.                                            §   Civil Action No. ____________
+                                                    §
+[COUNTY] COUNTY, [STATE]; [SHERIFF NAME],           §   JURY TRIAL DEMANDED
+in [his/her] official [and individual]              §
+capacit[ies]; [GOVERNING BODY]; [VENDOR             §
+ENTITY, e.g. GLOBAL TEL*LINK CORPORATION            §
+d/b/a VIAPATH TECHNOLOGIES]; [FINANCIAL             §
+SUBSIDIARY, e.g. TOUCHPAY HOLDINGS, LLC             §
+d/b/a GTL FINANCIAL SERVICES]; and                  §
+DOES 1-10,                                          §
+                                                    §
+            Defendant[s].                           §</code></pre>
+
+    <h2>Section II — Defendant matrix (choose your configuration)</h2>
+    <div class="note"><span class="tag">Drafting instruction</span>Determine, under your state's law, whether the sheriff is a COUNTY or STATE policymaker for JAIL ADMINISTRATION specifically — not law enforcement generally. The court decides this as a question of state law. Use the matching configuration and delete the other.</div>
+    <p><strong>Configuration A — Sheriff is a COUNTY policymaker for jail administration (most states).</strong></p>
+    <ul>
+      <li>The County (entity liable under Monell for its express policy)</li>
+      <li>The Sheriff in official capacity (redundant with County; some filers drop this)</li>
+      <li>The Sheriff in individual capacity (for damages)</li>
+      <li>The private vendor and its financial subsidiary (as joint state actors)</li>
+    </ul>
+    <p><strong>Configuration B — Sheriff is a STATE actor for jail operations (e.g. Alabama-type).</strong></p>
+    <ul>
+      <li>The County Commission / governing board, on a <strong>ratification</strong> theory (it approved and funds the contract)</li>
+      <li>The Sheriff in <strong>individual capacity only</strong> (Eleventh Amendment bars official-capacity damages against a state actor)</li>
+      <li>The Sheriff in official capacity <strong>for prospective injunctive relief only</strong>, under <em>Ex parte Young</em>, 209 U.S. 123 (1908)</li>
+      <li>The private vendor and its financial subsidiary (as joint state actors)</li>
+    </ul>
+
+    <h2>Section III — Jurisdiction and venue</h2>
+    <p>1. This action arises under the Constitution and 42 U.S.C. § 1983. Subject-matter jurisdiction exists under 28 U.S.C. § 1331 (federal question) and 28 U.S.C. § 1343(a)(3)–(4) (civil rights).</p>
+    <p>2. Supplemental jurisdiction over the state-law claims exists under 28 U.S.C. § 1367(a) because they form part of the same case or controversy.</p>
+    <p>3. Venue is proper under 28 U.S.C. § 1391(b) because a substantial part of the events occurred here and one or more Defendants reside here.</p>
+    <p>4. <em>[If seeking it:]</em> Declaratory relief under 28 U.S.C. §§ 2201–2202; injunctive relief under Fed. R. Civ. P. 65.</p>
+
+    <h2>Section IV — Parties</h2>
+    <p>5. Plaintiff [NAME] is [an incarcerated person confined at [FACILITY]] / [an adult who maintains contact with an incarcerated person and pays for that contact through Defendants' system].</p>
+    <p>6. <em>[If using a co-plaintiff — recommended.]</em> Plaintiff [NAME] is a non-incarcerated adult who [is the [relationship] of the incarcerated Plaintiff] and who deposited money into and was charged by Defendants' system. This Plaintiff is <strong>not a "prisoner" under the PLRA</strong>, owes no exhaustion of jail grievances, and faces no "strike" under 28 U.S.C. § 1915(g).</p>
+    <div class="note"><span class="tag">Why a co-plaintiff matters</span>The outside correspondent has an independent First Amendment interest (Procunier v. Martinez), is free of PLRA exhaustion and strike risk, and is the person who actually paid. In Arsberry itself the non-prisoner plaintiffs' claims survived while the prisoners' were barred for non-exhaustion. Let the outside plaintiff carry the property and access claims where possible.</div>
+    <p>7. Defendant [COUNTY] County is a political subdivision of [STATE] and a "person" subject to suit under § 1983 and <em>Monell v. Department of Social Services</em>, 436 U.S. 658 (1978).</p>
+    <p>8. Defendant [SHERIFF NAME] is the Sheriff of [COUNTY] County and, under [STATE] law, the final policymaker for administration of the Jail. <em>[Cite the state statute/constitutional provision. In Configuration B, instead allege the sheriff acts for the State in jail operations and name the governing board as the county policymaker that ratified the contract.]</em></p>
+    <p>9. Defendant [VENDOR ENTITY] is a private corporation that, under an exclusive contract with the County, operates the telephone, video, and electronic-messaging systems for the Jail. It acts under color of state law because it performs a function traditionally reserved to the government within a detention facility, under an exclusive franchise granted and regulated by the County.</p>
+    <p>10. Defendant [FINANCIAL SUBSIDIARY] is a wholly owned subsidiary of [VENDOR ENTITY] and the licensed money transmitter that holds, in a custodial capacity, the funds deposited by Plaintiffs. <em>[If its Terms admit it holds funds "in a custodial capacity ... as an agent of its customers," quote that admission.]</em></p>
+    <p>11. Defendants Does 1–10 are persons or entities whose identities are presently unknown. Plaintiff will amend when they are identified.</p>
+
+    <h2>Section V — Factual allegations</h2>
+    <div class="note"><span class="tag">Drafting instruction</span>Plead specific, dated facts. Generic allegations get dismissed under Twombly/Iqbal. Replace every bracket with what actually happened, with dates.</div>
+    <p><strong>The exclusive contract (the policy).</strong></p>
+    <p>12. On or about [DATE], [COUNTY] County, acting through [its governing body / the Sheriff as final policymaker], entered into an exclusive contract with [VENDOR] granting the sole right to provide communications services to people in the Jail and the public who contact them. <em>[Obtain via public-records request; attach as Exhibit A. This is the most important document in the case.]</em></p>
+    <p>13. Under that contract, the County receives a "commission" of [____]% of the revenue collected from Plaintiffs and the class. The County's revenue rises as the charges to families rise.</p>
+    <p>14. The contract [eliminated / restricted] in-person visitation [and/or restricted physical mail], leaving paid telephone, video, and messaging as the only means of contact. <em>[Plead the specific restrictions — the heart of the total-deprivation theory.]</em></p>
+    <p><strong>The forced-deposit and forfeiture mechanism (the taking).</strong></p>
+    <p>15. To send a single message costing about $[____], a user must first deposit a minimum of $[____], plus a transaction fee of $[____]. The user cannot pay only for what is used.</p>
+    <p>16. Defendants retain the unspent balance and benefit financially from holding it.</p>
+    <p>17. Defendants' written terms provide that an account becomes inactive after [____] days and the balance is then subject to forfeiture, with refunds available only while the account is active. <em>[Quote the clause; attach the Terms.]</em></p>
+    <p>18. Defendants [seized / zeroed / forfeited] $[____] of Plaintiff's deposited funds on or about [DATE] without notice or hearing. <em>[If a regulator already found this unlawful — e.g., the CFPB's Nov. 14, 2024 consent order against these entities — allege it.]</em></p>
+    <p>19. On or about [DATE], [the incarcerated person] attempted to contact Plaintiff [by call / message], and the contact was blocked solely because the account held insufficient funds. <em>[Your concrete, dated deprivation. A blocked call with a timestamp beats any abstract argument.]</em></p>
+    <p>20. As a direct result, Plaintiffs were deprived of contact, lost money paid into the system, and [any further specific injury — inability to reach counsel, missed legal deadline, etc.].</p>
+
+    <h2>Section VI — Exhaustion (incarcerated plaintiff only)</h2>
+    <p>21. <em>[If an incarcerated plaintiff is included, plead PLRA exhaustion, 42 U.S.C. § 1997e(a).]</em> Plaintiff [NAME] exhausted all available administrative remedies by [filing grievance no. ____ on DATE and appealing through all levels], or alternatively no remedy was "available" because [state why].</p>
+    <p>22. The non-incarcerated Plaintiff is not subject to the PLRA and owes no exhaustion.</p>
+
+    <h2>Section VII — Claims for relief</h2>
+    <div class="note"><span class="tag">Drafting instruction</span>Plead only the counts your facts support. A clean three-count complaint beats a ten-count shotgun.</div>
+
+    <h3>Count I — § 1983: First Amendment, total deprivation of contact (all Defendants)</h3>
+    <p>23. Plaintiffs incorporate the preceding paragraphs.</p>
+    <p>24. Plaintiffs have a clearly established First Amendment right to communicate. <em>Procunier v. Martinez</em>, 416 U.S. 396 (1974). A detention-context restriction is valid only if reasonably related to a legitimate penological interest, and a central factor is whether <strong>alternative means of exercising the right remain open</strong>. <em>Turner v. Safley</em>, 482 U.S. 78 (1987).</p>
+    <p>25. By [eliminating in-person visitation and restricting mail] and making paid services the only channel, then setting that channel's terms to extract maximum revenue, Defendants closed all reasonable alternatives. This is not about price; it is that <strong>no affordable channel remains at all</strong>.</p>
+    <p>26. The deprivation results from the County's official policy — the exclusive contract — which was the moving force behind the violation.</p>
+
+    <h3>Count II — § 1983: Fourteenth Amendment, deprivation of property without due process (all Defendants)</h3>
+    <p>27. Plaintiffs incorporate the preceding paragraphs.</p>
+    <p>28. Plaintiffs have a property interest in the funds they deposited and in money paid for services not rendered.</p>
+    <p>29. Defendants deprived Plaintiffs of that property — through forced over-deposit, forfeiture of inactive balances, and retention of funds for rejected or undelivered messages — without notice and without any opportunity to be heard, violating the Due Process Clause of the Fourteenth Amendment.</p>
+    <p>30. The deprivation results from the County's official policy adopting and profiting from this fee-and-forfeiture structure, the moving force behind the violation.</p>
+    <div class="note"><span class="tag">Optional count</span>If your facts include an indigent inmate prevented from reaching a lawyer or court, add an access-to-courts count under Bounds v. Smith, 430 U.S. 817 (1977), and Lewis v. Casey, 518 U.S. 343 (1996). Lewis requires pleading an ACTUAL INJURY — a specific legal claim lost or impeded. Do not add this count without that fact.</div>
+
+    <h3>Count III — Monell liability against the County (express policy)</h3>
+    <p>31. Plaintiffs incorporate the preceding paragraphs.</p>
+    <p>32. A municipality is liable under § 1983 when execution of its own official policy inflicts the injury. <em>Monell</em>, 436 U.S. at 694. An <strong>express policy</strong> adopted by the governing body is the clearest basis; no pattern of prior violations is needed. <em>Pembaur v. City of Cincinnati</em>, 475 U.S. 469 (1986).</p>
+    <p>33. The exclusive contract — granting the franchise, authorizing the commission, and [eliminating in-person contact] — is a deliberate choice by the County's final policymaker[s] for jail administration. It is the official policy of the County.</p>
+    <p>34. That policy was the <strong>moving force</strong> behind the deprivations in Counts I and II. <em>Bd. of County Comm'rs of Bryan County v. Brown</em>, 520 U.S. 397 (1997).</p>
+    <div class="note"><span class="tag">Alternative — Configuration B only</span>If the sheriff is a state actor for jail operations, replace or supplement Count III with a RATIFICATION theory: the County Commission / governing board reviewed, approved, and funds the contract, adopting it as official county policy. City of St. Louis v. Praprotnik, 485 U.S. 112 (1988). Keep it as a clearly labeled alternative; do not merge it into the express-policy count.</div>
+
+    <h3>Count IV — State-law claims, supplemental (vendor Defendants)</h3>
+    <p>35. Plaintiffs incorporate the preceding paragraphs.</p>
+    <p>36. <strong>Conversion / breach of fiduciary duty.</strong> Defendant [FINANCIAL SUBSIDIARY] held Plaintiffs' funds in a custodial capacity as agent for Plaintiffs and converted them by forfeiting inactive balances and retaining payment for undelivered services.</p>
+    <p>37. <strong>Unjust enrichment.</strong> Defendants were unjustly enriched by retaining funds to which they had no rightful claim.</p>
+    <p>38. <em>[If applicable in your state:]</em> <strong>Violation of [STATE] unclaimed-property law</strong> by failing to report and escheat abandoned balances, and/or <strong>violation of [STATE]'s deceptive-trade-practices statute</strong> through contradictory refund representations.</p>
+
+    <h2>Section VIII — Prayer for relief</h2>
+    <p>WHEREFORE, Plaintiffs respectfully request that this Court:</p>
+    <ul>
+      <li>(a) <strong>Declare</strong> that Defendants' policies and practices violate the First and Fourteenth Amendments;</li>
+      <li>(b) <strong>Enjoin</strong> Defendants from [eliminating affordable contact / forfeiting deposited funds / retaining payment for undelivered messages], and order restoration of in-person visitation; <em>[In Configuration B, frame injunctive relief against the state-actor official under Ex parte Young.]</em></li>
+      <li>(c) Award <strong>compensatory damages</strong> to be proven at trial;</li>
+      <li>(d) Award <strong>nominal damages</strong> for the constitutional violation;</li>
+      <li>(e) <em>[Where supported:]</em> Award <strong>punitive damages</strong> against the individual and private Defendants;</li>
+      <li>(f) Award <strong>costs</strong> and, under 42 U.S.C. § 1988, reasonable <strong>attorney's fees</strong> <em>[available if you later obtain counsel; a pro se non-attorney generally cannot recover § 1988 fees, but plead it to preserve the issue]</em>;</li>
+      <li>(g) Grant such other relief as the Court deems just.</li>
+    </ul>
+
+    <h2>Section IX — Jury demand</h2>
+    <p>Plaintiffs demand a trial by jury on all issues so triable. Fed. R. Civ. P. 38(b).</p>
+
+    <h2>Section X — Signature block</h2>
+<pre><code>Dated: [DATE]                    Respectfully submitted,
+
+
+                                 _______________________________
+                                 [PLAINTIFF NAME], Pro Se
+                                 [MAILING ADDRESS]
+                                 [PHONE]
+                                 [EMAIL]</code></pre>
+
+    <h2>Attachments to file with the complaint</h2>
+    <ul>
+      <li>Civil Cover Sheet (JS-44)</li>
+      <li>Summons for each defendant</li>
+      <li>Application to Proceed In Forma Pauperis (AO 240). <em>An incarcerated plaintiff must also file a certified six-month trust-fund-account statement, 28 U.S.C. § 1915(a)(2).</em></li>
+      <li>Exhibit A: the exclusive contract (public-records request)</li>
+      <li>Exhibit B: the vendor's Terms of Use / deposit terms (forfeiture and refund clauses)</li>
+      <li>Exhibit C: your transaction record / account screenshot showing the forced minimum and any forfeiture</li>
+      <li>Exhibit D: record of the blocked communication (call log, screenshot) with date</li>
+      <li>Exhibit E (if it exists): any regulator finding against these defendants (e.g., the CFPB consent order)</li>
+    </ul>
+
+    <h2>Key authorities (verify each before filing)</h2>
+    <ol class="auth">
+      <li><em>Monell v. Dep't of Social Services</em>, 436 U.S. 658 (1978) — municipal liability requires an official policy or custom that is the moving force.</li>
+      <li><em>Pembaur v. City of Cincinnati</em>, 475 U.S. 469 (1986) — a single decision by a final policymaker can be official policy.</li>
+      <li><em>Bd. of County Comm'rs of Bryan County v. Brown</em>, 520 U.S. 397 (1997) — moving-force causation standard.</li>
+      <li><em>City of St. Louis v. Praprotnik</em>, 485 U.S. 112 (1988) — ratification; the final policymaker is identified under state law.</li>
+      <li><em>McMillian v. Monroe County</em>, 520 U.S. 781 (1997) — whether a sheriff acts for county or state is decided function-by-function under state law.</li>
+      <li><em>Turner v. Safley</em>, 482 U.S. 78 (1987) — prison-restriction standard; the "alternative means" factor.</li>
+      <li><em>Procunier v. Martinez</em>, 416 U.S. 396 (1974) — outside correspondent's First Amendment interest.</li>
+      <li><em>Bounds v. Smith</em>, 430 U.S. 817 (1977); <em>Lewis v. Casey</em>, 518 U.S. 343 (1996) — access to courts; actual-injury requirement.</li>
+      <li><em>Ex parte Young</em>, 209 U.S. 123 (1908) — prospective injunctive relief against a state official.</li>
+      <li><em>Arsberry v. Illinois</em>, 244 F.3d 558 (7th Cir. 2001) — the rate-as-tax holding this complaint is drafted to avoid; know it before filing in any circuit that follows it.</li>
+      <li><em>Bell Atlantic Corp. v. Twombly</em>, 550 U.S. 544 (2007); <em>Ashcroft v. Iqbal</em>, 556 U.S. 662 (2009) — plausibility pleading standard.</li>
+    </ol>
+
+  </article>
+
+  <div class="controls" style="margin-top:2.4rem;">
+    <a class="btn ghost" href="captive.html">&larr; The Captive Market essay</a>
+      <a class="btn ghost" href="waiver.html">The pretrial-squeeze tool &rarr;</a>
+    <a class="btn ghost" href="fight.html">The regulatory playbook &rarr;</a>
+  </div>
+
+  <div class="colophon">
+    The Carceral Economy &middot; The Remedy &middot; Saturday, May 30, 2026<br>
+    Template only. Not legal advice. Verify every authority and local rule before you sign.
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var txt = document.getElementById('doc').innerText;
+    var btn = this;
+    navigator.clipboard.writeText(txt).then(function(){
+      var old = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function(){ btn.textContent = old; }, 1800);
+    }).catch(function(){
+      btn.textContent = 'Select all & copy manually';
+    });
+  });
+</script>
+</body>
+</html>

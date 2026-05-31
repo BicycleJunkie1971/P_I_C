@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Captive Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9dd;
+    --paper-2:#e6dfcf;
+    --ink:#15140f;
+    --ink-soft:#2a2820;
+    --ink-faint:#6b6253;
+    --muted:#6b6253;
+    --blood:#8a1c0f;
+    --blood-bright:#8a1c0f;
+    --redshade:#5e1209;
+    --rule:#15140f;
+    --grid:rgba(21,20,15,0.06);
+    --measure:38rem;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:32px 32px;
+    background-position:0 0;
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    font-optical-sizing:auto;
+    font-size:1.18rem;
+    line-height:1.58;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* paper grain */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:50;
+    background:var(--blood);
+  }
+  .wrap{position:relative;z-index:2;max-width:46rem;margin:0 auto;padding:0 1.5rem 7rem;}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    border-top:6px solid var(--ink);
+    padding:1.4rem 0 1.2rem;margin-top:1.6rem;
+  }
+  .kicker{
+    font-family:"JetBrains Mono",monospace;
+    font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--blood);font-weight:600;
+    display:flex;align-items:center;gap:.85rem;margin-top:1.2rem;
+    opacity:0;animation:rise .8s .05s forwards;
+  }
+  .kicker::after{content:"";flex:1;height:1px;background:var(--blood);opacity:.5;}
+  h1.title{
+    font-family:"Newsreader",serif;
+    font-weight:600;font-style:italic;
+    font-size:clamp(2.9rem,8.5vw,5.4rem);
+    line-height:.96;letter-spacing:-.02em;margin:1.3rem 0 0;
+    opacity:0;animation:rise .9s .14s forwards;
+  }
+  h1.title .small{display:block;font-style:italic;font-weight:400;font-size:.34em;letter-spacing:-.005em;line-height:1.18;color:var(--ink-soft);margin-top:.7rem;}
+  .deck{
+    font-family:"Newsreader",serif;font-style:italic;font-weight:400;
+    font-size:1.34rem;line-height:1.45;color:var(--ink-soft);
+    margin:1.7rem 0 0;max-width:36rem;
+    border-left:3px solid var(--blood);padding-left:1.1rem;
+    opacity:0;animation:rise .9s .26s forwards;
+  }
+  .byline{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.6rem;
+    margin-top:2rem;padding:.85rem 0;
+    border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+    font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);
+    opacity:0;animation:rise .9s .38s forwards;
+  }
+  .byline .author{color:var(--ink);font-weight:600;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+  /* ---------- body ---------- */
+  article{margin-top:2.6rem;}
+  article p{margin:0 0 1.35rem;}
+  article p a{color:var(--blood);text-decoration:none;border-bottom:1px dotted var(--blood);}
+  .lede::first-letter{
+    font-family:"Newsreader",serif;font-weight:600;font-style:italic;
+    float:left;font-size:4.6rem;line-height:.72;
+    padding:.45rem .5rem 0 0;color:var(--blood);
+  }
+  .lede{font-size:1.26rem;}
+
+  h2{
+    font-family:"Newsreader",serif;font-weight:600;font-style:italic;
+    font-size:2rem;line-height:1.08;letter-spacing:-.015em;
+    margin:3.4rem 0 .2rem;
+  }
+  .sectnum{
+    font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:600;
+    letter-spacing:.3em;text-transform:uppercase;color:var(--blood);
+    display:block;margin-bottom:.7rem;
+  }
+  h2 + p{margin-top:1.2rem;}
+
+  /* ---------- data band ---------- */
+  .figure-band{
+    margin:2.6rem -1rem;padding:1.7rem 1.6rem;
+    background:var(--ink);color:var(--paper);
+    border-left:6px solid var(--blood);
+  }
+  .figure-band .num{
+    font-family:"JetBrains Mono",monospace;font-weight:700;
+    font-size:clamp(2.2rem,7vw,3.2rem);line-height:1;color:var(--paper);
+    letter-spacing:-.01em;
+  }
+  .figure-band .cap{
+    font-family:"Newsreader",serif;font-style:italic;font-size:1.1rem;
+    line-height:1.45;margin-top:.7rem;color:#d8d0bf;
+  }
+
+  /* ---------- pull quote ---------- */
+  blockquote{
+    margin:2.4rem 0;padding:0 0 0 1.4rem;border-left:3px solid var(--blood);
+    font-family:"Newsreader",serif;font-style:italic;font-weight:600;
+    font-size:1.66rem;line-height:1.26;color:var(--ink);
+  }
+  blockquote cite{
+    display:block;margin-top:.8rem;font-family:"JetBrains Mono",monospace;
+    font-style:normal;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);font-weight:500;
+  }
+
+  .mono{font-family:"JetBrains Mono",monospace;font-size:.88em;font-weight:600;}
+  .case{font-style:italic;}
+
+  sup.fn a{
+    font-family:"JetBrains Mono",monospace;font-size:.6em;
+    color:var(--blood);text-decoration:none;font-weight:600;padding-left:1px;
+  }
+
+  hr.scene{
+    border:0;text-align:center;margin:2.6rem 0;color:var(--blood);
+  }
+  hr.scene::before{content:"\00A7 \00A7 \00A7";letter-spacing:.6em;font-size:.9rem;}
+
+  /* ---------- remedy handoff ---------- */
+  .remedy{
+    margin:3.4rem 0 0;padding:1.8rem 1.6rem;
+    background:var(--ink);color:var(--paper);border-left:6px solid var(--blood);
+  }
+  .remedy-lbl{
+    font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.3em;
+    text-transform:uppercase;color:#d8d0bf;display:block;margin-bottom:.7rem;
+  }
+  .remedy-head{
+    font-family:"Newsreader",serif;font-style:italic;font-weight:600;
+    font-size:1.5rem;line-height:1.18;margin:0 0 .7rem;color:var(--paper);
+  }
+  .remedy-body{
+    font-family:"Newsreader",serif;font-size:1.04rem;line-height:1.5;
+    margin:0 0 1.1rem;color:#e7ddca;
+  }
+  .remedy-link{
+    font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;
+    color:var(--paper);border:1px solid var(--paper);
+    padding:.6rem 1rem;display:inline-block;text-decoration:none;
+  }
+  .remedy-link:hover{background:var(--blood);border-color:var(--blood);}
+
+  /* ---------- notes ---------- */
+  .notes{
+    margin-top:4rem;padding-top:1.6rem;border-top:6px double var(--ink);
+  }
+  .notes h2{font-size:1.4rem;margin-top:0;font-style:italic;}
+  .notes ol{
+    font-size:.94rem;line-height:1.5;color:var(--ink-soft);
+    padding-left:1.4rem;margin-top:1.4rem;
+  }
+  .notes li{margin-bottom:.7rem;}
+  .notes a{color:var(--blood);word-break:break-word;}
+  .colophon{
+    margin-top:2.4rem;font-family:"JetBrains Mono",monospace;
+    font-size:.66rem;line-height:1.8;letter-spacing:.18em;color:var(--muted);
+    text-transform:uppercase;
+  }
+
+  @media (max-width:560px){
+    body{font-size:1.08rem;}
+    .figure-band{margin-left:-.4rem;margin-right:-.4rem;}
+    .lede::first-letter{font-size:4rem;}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    :root{--paper:#fff;--ink:#000;}
+    body{background:#fff;background-image:none;font-size:11.5pt;line-height:1.4;}
+    body::before,.progress{display:none;}
+    .wrap{max-width:100%;padding:0;}
+    .figure-band{background:#fff;color:#000;border-left:3px solid #000;}
+    .figure-band .num{color:#000;}
+    .figure-band .cap{color:#222;}
+    .remedy{background:#fff;color:#000;border-left:3px solid #000;}
+    .remedy-lbl,.remedy-head,.remedy-body{color:#000;}
+    .remedy-link{color:#000;border-color:#000;}
+    a{color:#000;}
+    .notes a::after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all;}
+    h2{page-break-after:avoid;}
+    .figure-band,blockquote{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">The Carceral Economy &nbsp;&middot;&nbsp; An Investigation</div>
+    <h1 class="title">The Captive Market<span class="small">how the prison-telecom racket bills the people who love the incarcerated, then keeps the change</span></h1>
+    <p class="deck">A handful of private-equity firms turned a phone call home into a revenue stream, manufactured the isolation they profit from, and persuaded the federal government to look away. The people paying are the poorest women in America.</p>
+    <div class="byline">
+      <span>The Carceral Economy</span>
+      <span>An Investigation</span>
+      <span>May 30, 2026</span>
+    </div>
+  </header>
+
+  <article>
+
+    <p class="lede">She called. The phone rang, his name on the screen, and there was nothing to do but watch it ring, because the account was empty and the system will not connect a single second of a human voice on credit. A recorded operator asks you to pay first. The call drops. Somewhere in a server farm, a balance of zero is noted, and a woman sits with a phone that just told her the cheapest thing in the world, the sound of someone who loves her, is for sale and out of stock.</p>
+
+    <p>That moment is not a malfunction. It is the product. The relationship between a person behind bars and the people on the outside who keep them tethered to the world is the most reliable revenue stream in American corrections, and an entire industry has been built to meter it, mark it up, and pocket whatever you fail to spend. The isolation and the extraction are not two problems. They are one machine. Cut the free channel, sell the replacement, and bill the grief.</p>
+
+    <h2><span class="sectnum">I &nbsp;/&nbsp; The Tell</span>It was never about the cost</h2>
+
+    <p>Start with the number that gives the whole game away. A phone call from a federal prison costs about <span class="mono">six cents</span> a minute.<sup class="fn"><a href="https://www.inmateaid.com/information/bureau-of-prisons-implements-new-phone-system-policies-for-2025" target="_blank" rel="noopener">1</a></sup> The Federal Bureau of Prisons does not take a cut of those calls, no kickback flows back to the institution, and so the price sits near the actual cost of moving a voice down a wire. Now leave the federal system and walk into a county jail, where the same call, on the same infrastructure, often through the same two companies, has cost families many times more. In Illinois, calls from state prisons were negotiated down to under a penny a minute, while a call from an Illinois county jail ran roughly <span class="mono">fifty-two times</span> higher, a typical quarter-hour conversation costing about seven dollars.<sup class="fn"><a href="https://www.prisonpolicy.org/phones/state_of_phone_justice.html" target="_blank" rel="noopener">2</a></sup></p>
+
+    <p>Same wire. Same companies. The only variable that changes is who gets a piece of the bill. When the price swings by a factor of fifty for an identical service, you are no longer looking at the cost of a phone call. You are looking at a decision about how much to extract, and from whom.</p>
+
+    <h2><span class="sectnum">II &nbsp;/&nbsp; The Mechanism</span>The kickback rigs the bid</h2>
+
+    <p>Here is how the decision gets made. When a jail or prison hands out its telephone contract, it does not shop for the lowest price for families. It shops for the highest <em>commission</em>, the cut the telecom company agrees to pay the facility for the exclusive right to be the only option. The provider builds the cost of that kickback back into the per-minute rate. So the agency picks the company that gouges hardest, because the agency gets paid more when you pay more. The incentive is inverted by design.</p>
+
+    <p>The Prison Policy Initiative laid the arithmetic bare: a provider can offer one dollar a minute with a ninety percent commission, or fifty cents with eighty percent, or ten cents with no commission at all, and pocket the same revenue every time.<sup class="fn"><a href="https://www.prisonpolicy.org/phones/state_of_phone_justice.html" target="_blank" rel="noopener">3</a></sup> The high price is not a market outcome. It is a transfer, from the poorest callers in the country to a public agency, laundered through a private monopoly. The hard numbers are not subtle. State records show the average kickback to jails for video calling running around <span class="mono">39 percent</span> of revenue in Minnesota and <span class="mono">32 percent</span> in Michigan, money that vanishes the instant a facility simply refuses to demand it.<sup class="fn"><a href="https://www.prisonpolicy.org/blog/2024/04/11/michigan-minnesota/" target="_blank" rel="noopener">4</a></sup> In a single year, Virginia alone collected more than <span class="mono">$336,000</span> in commissions from one provider.<sup class="fn"><a href="https://www.prisonpolicy.org/blog/2019/02/11/kickbacks-and-commissions/" target="_blank" rel="noopener">5</a></sup></p>
+
+    <blockquote>The agency picks the company that gouges hardest, because the agency gets paid more when you pay more.<cite>The inverted incentive</cite></blockquote>
+
+    <h2><span class="sectnum">III &nbsp;/&nbsp; The Company Store</span>And the officials who pocket it knowingly</h2>
+
+    <p>The phone is only one tollbooth. Inside the walls, the commissary, the canteen where an incarcerated person buys ramen, soap, and a clean pair of socks, runs the same racket. Three companies dominate it, and they pay the same commissions, so the same rigged bid produces the same gouge. Florida's prison system signed a five-year contract carrying a <span class="mono">35.6 percent</span> commission on marked-up goods; Georgia marked up peanut butter by more than seventy percent; Missouri inflated the price of instant noodles by over sixty-five percent.<sup class="fn"><a href="https://www.prisonlegalnews.org/news/2025/jan/15/locked-priced-out-markups-and-kickbacks-prison-commissaries/" target="_blank" rel="noopener">6</a></sup></p>
+
+    <p>Follow that money to the end and you find elected officials with their hands in it, openly. In Etowah County, Alabama, Sheriff Todd Entrekin reported on his own ethics filings that he had personally kept more than <span class="mono">$750,000</span> over three years by pocketing the money budgeted to feed the people in his jail, and used it, in part, to buy a beach house with a pool.<sup class="fn"><a href="https://www.npr.org/sections/thetwo-way/2018/03/14/593204274/alabama-sheriff-legally-took-750-000-meant-to-feed-inmates-bought-beach-house" target="_blank" rel="noopener">7</a></sup> When a local reporter exposed it, the source who had described the thin jail meals, a young man who said the sheriff paid him to mow the lawn with a check drawn on the jail food account, was arrested four days after the story ran.<sup class="fn"><a href="https://www.cbsnews.com/news/alabama-sheriff-legally-pocketed-750k-from-inmate-food-funds-bought-beach-house/" target="_blank" rel="noopener">8</a></sup></p>
+
+    <div class="figure-band">
+      <div class="num">$750,000</div>
+      <div class="cap">kept by one Alabama sheriff from the budget that was supposed to feed the people in his jail. He bought a beach house. The man who talked to the press was arrested four days later.</div>
+    </div>
+
+    <p>Entrekin had a precedent. A decade earlier, a Morgan County sheriff was jailed by a federal judge after prisoners testified to being fed paper-thin bologna while he kept hundreds of thousands in surplus meal funds.<sup class="fn"><a href="https://www.npr.org/sections/thetwo-way/2018/03/14/593204274/alabama-sheriff-legally-took-750-000-meant-to-feed-inmates-bought-beach-house" target="_blank" rel="noopener">9</a></sup> And where the legal grift ends, the criminal one begins. The former sheriff of Rutherford County, Tennessee, went to federal prison for fifty months after pleading guilty to fraud and extortion, having personally taken over sixty-six thousand dollars from a scheme to sell e-cigarettes into his own jail while waiving the county's cut and lying about it to reporters.<sup class="fn"><a href="https://www.justice.gov/usao-mdtn/pr/former-rutherford-county-sheriff-sentenced-federal-corruption-charges" target="_blank" rel="noopener">10</a></sup> The vendors play too: Mississippi's attorney general recovered more than <span class="mono">$3.1 million</span> from one commissary giant over bribes and kickbacks routed to the state's corrections commissioner.<sup class="fn"><a href="https://pestakeholder.org/reports/report-hig-capitals-prison-food-and-commissary-store-racket/" target="_blank" rel="noopener">11</a></sup></p>
+
+    <p>This is the part that should end every polite debate about whether the high prices are an unfortunate necessity. They are a design that pays public officials to keep them high, and some of those officials have been caught carrying the money out the door.</p>
+
+    <h2><span class="sectnum">IV &nbsp;/&nbsp; The Bucket</span>Forced to overpay, then drained</h2>
+
+    <p>The newest and quietest part of the racket is what happens to the money itself. To send a message that costs eleven cents, a family member is often required to load a minimum deposit of several dollars into a prepaid account, plus a fee on top. You cannot pay for what you use; you must pre-fund a bucket and let the company hold the rest. Across millions of accounts, that held money is an interest-free river the company sits on, and the part you never get around to spending does not come back to you.</p>
+
+    <p>It gets taken. The leading vendor in this space now operates under the brand ViaPath, formerly Global Tel*Link, with money handled through its subsidiaries Telmate and TouchPay Holdings, a licensed money transmitter. Their own published terms confirm the trap: an account goes inactive after 180 days of non-use and the balance is subject to forfeiture, and refunds are available only while the account is still active.<sup class="fn"><a href="https://www.gettingout.com/contact-us/" target="_blank" rel="noopener">12</a></sup> Load money to receive one call, fail to keep feeding it, and the remainder is simply kept. When you try to reach a human to complain, the brands point at each other, and the parent company tells you the service is not theirs, even though its own contract defines every affiliate as itself.</p>
+
+    <p>This is not a theory. In November 2024, the Consumer Financial Protection Bureau found that these exact companies, ViaPath, Telmate, and TouchPay, had a policy of seizing the balances of consumers who went quiet, and had drained roughly <span class="mono">575,000</span> accounts.<sup class="fn"><a href="https://www.consumerfinance.gov/about-us/newsroom/cfpb-orders-global-tel-link-to-pay-3-million-for-illegally-freezing-and-draining-payments-accounts-for-people-who-are-incarcerated/" target="_blank" rel="noopener">13</a></sup> A federal regulator ordered them to return at least two million dollars, pay a penalty, and stop.</p>
+
+    <div class="figure-band">
+      <div class="num">575,000</div>
+      <div class="cap">accounts drained by the country's largest prison-telecom company under a policy of seizing balances from people who went quiet, according to federal regulators. Many of those people had simply run out of money to keep the account alive.</div>
+    </div>
+
+    <blockquote>You cannot pay for what you use. You must pre-fund a bucket and let the company hold the rest, and the part you never spend does not come back.<cite>The float</cite></blockquote>
+
+    <h2><span class="sectnum">V &nbsp;/&nbsp; Who Pays</span>The poorest women in America</h2>
+
+    <p>Strip away the corporate structure and the commission tables and you are left with a household, almost always headed by a woman, choosing between a phone call and a utility bill. One in three families with an incarcerated loved one goes into debt to stay in contact, and <span class="mono">87 percent</span> of the people carrying that financial burden are women.<sup class="fn"><a href="https://www.prisonlegalnews.org/news/publications/who-pays-true-cost-incarceration-families-ella-baker-center-human-rights-2015/" target="_blank" rel="noopener">14</a></sup> Families spend an estimated <span class="mono">$2.9 billion</span> a year on commissary accounts and phone calls, and the average family hit with court costs pays roughly thirteen thousand dollars.<sup class="fn"><a href="https://www.pressreader.com/usa/the-atlanta-journal-constitution/20191219/281724091449818" target="_blank" rel="noopener">15</a></sup></p>
+
+    <p>The arithmetic lands on real kitchen tables. One woman, whose former husband has spent nearly three decades in a Louisiana prison, described putting more than two thousand dollars into his commissary account in a single year, paying over thirty-five hundred more to talk to him by phone, and another four hundred for emails.<sup class="fn"><a href="https://www.pressreader.com/usa/the-atlanta-journal-constitution/20191219/281724091449818" target="_blank" rel="noopener">16</a></sup> She is the customer. The incarcerated, who in many states earn pennies an hour or nothing at all, cannot possibly pay these rates, so the bill flows outward to the people who love them, by design.</p>
+
+    <p>And the cruelty closes into a loop. Contact with the outside world is one of the most reliable things that reduces the odds a person returns to prison. Price that contact out of reach and you sever the tie, raise the odds of return, and renew the customer. The machine consumes its own output. Isolation is not a side effect of the business model. It is the engine.</p>
+
+    <h2><span class="sectnum">VI &nbsp;/&nbsp; The Betrayal</span>Relief, then clawback</h2>
+
+    <p>For a moment, it looked like it might end. Congress passed the Martha Wright-Reed Act, named for a grandmother who spent years fighting the cost of calling her incarcerated grandson, and ordered the Federal Communications Commission to set just and reasonable rates and to kill the kickbacks. In 2024 the FCC did exactly that, capping calls at a few cents a minute and banning the site commissions outright.<sup class="fn"><a href="https://www.prisonpolicy.org/blog/2024/07/18/fcc-vote/" target="_blank" rel="noopener">17</a></sup> The relief was scheduled to reach families in 2025.</p>
+
+    <p>It never arrived. In mid-2025 the Commission, under new leadership, delayed enforcement of the caps until <span class="mono">April 2027</span>, then replaced the lower limits with higher interim ones.<sup class="fn"><a href="https://broadbandbreakfast.com/fcc-delays-prison-phone-rate-caps-until-2027/" target="_blank" rel="noopener">18</a></sup> By one count from Senate critics, the revised rules would raise the fees paid by incarcerated people and their families by as much as <span class="mono">83 percent</span> compared with the rule Congress had ordered.<sup class="fn"><a href="https://www.duckworth.senate.gov/news/in-the-news/democrats-slam-fccs-decision-to-gut-prison-phone-call-price-caps" target="_blank" rel="noopener">19</a></sup> The relief got within months of taking hold and was clawed back. The kickback machine got federal cover.</p>
+
+    <hr class="scene">
+
+    <h2><span class="sectnum">VII &nbsp;/&nbsp; The Reckoning</span>It is not lawful because they wrote it down</h2>
+
+    <p>The companies want families to believe that a fee printed in a terms-of-service document is the same thing as a fee that will survive scrutiny. It is not. The ground is already shifting under them. A federal appeals court has revived racketeering claims against the two largest providers over a scheme to fix the price of single calls and lie to governments about the cost.<sup class="fn"><a href="https://www.cohenmilstein.com/case-study/albert-v-global-tellink-corp/" target="_blank" rel="noopener">20</a></sup> A separate class action over the company zeroing out prepaid balances was certified and settled.<sup class="fn"><a href="https://www.prnewswire.com/news-releases/anyone-who-used-global-tellink-services-to-receive-inmate-phone-calls-between-2011-and-2021-could-benefit-from-a-settlement-301465616.html" target="_blank" rel="noopener">21</a></sup> A federal regulator has already branded the forfeiture practice illegal. State money-transmitter regulators hold the power to examine these companies' books and condition the licenses they need to operate.</p>
+
+    <p>And the single most powerful document in this entire economy is free to obtain: the contract itself. The kickback is not hidden in a vault. It is written into an agreement that a public agency signed, and in most places a public-records request will pull it into the light. That is how the sheriff with the beach house was caught. Sunlight is the one input the racket cannot mark up.</p>
+
+    <p>So this is the record, laid down plainly. The price was never about the cost. It was always about the cut. The contact was turned into a product, the isolation was manufactured to sell it, and the people made to pay are the ones with the least to give and the most to lose. None of that is a law of nature. It is a set of choices, made by people with names, signed on contracts with dates, and choices can be unmade. The first step is refusing to call it normal.</p>
+
+  </article>
+
+  <aside class="remedy">
+    <span class="remedy-lbl">The Remedy</span>
+    <p class="remedy-head">If this is happening to you, or to someone you love, there is a way to fight it in federal court.</p>
+    <p class="remedy-body">Two companion tools are published with this piece. A step-by-step regulatory playbook shows anyone how to put a free complaint in front of the agencies that watch these companies. A fill-in-the-blank civil rights complaint under 42 U.S.C. § 1983 is built for those ready to take it to federal court. Both are guides, not legal advice.</p>
+    <a class="remedy-link" href="fight.html">The regulatory playbook &rarr;</a>
+    <a class="remedy-link" href="1983.html" style="margin-left:.6rem;">The lawsuit template &rarr;</a>
+    <a class="remedy-link" href="waiver.html" style="margin-left:.6rem;">The Waiver: pretrial squeeze &rarr;</a>
+    <a class="remedy-link" href="index.html" style="margin-left:.6rem;">&larr; The full set</a>
+  </aside>
+
+  <section class="notes">
+    <h2>Notes &amp; Sources</h2>
+    <ol>
+      <li id="n1">Federal Bureau of Prisons domestic call rate of roughly $0.06/minute; BOP does not levy site commissions. <a href="https://www.inmateaid.com/information/bureau-of-prisons-implements-new-phone-system-policies-for-2025">InmateAid, BOP 2025 phone policy</a>; <a href="https://www.prisonlegalnews.org/news/2024/oct/15/fcc-slashes-prison-and-jail-phone-rates-caps-video-call-cost-eliminates-site-commission-kickbacks/">Prison Legal News</a>.</li>
+      <li id="n2">Illinois state-prison rate under a penny/minute vs. roughly 52x higher in county jails; ~$7 per 15-minute call. Prison Policy Initiative, <a href="https://www.prisonpolicy.org/phones/state_of_phone_justice.html">State of Phone Justice</a>.</li>
+      <li id="n3">Commission-vs-rate arithmetic. Prison Policy Initiative, <a href="https://www.prisonpolicy.org/phones/state_of_phone_justice.html">State of Phone Justice</a>; <a href="https://www.prisonpolicy.org/blog/2024/07/18/fcc-vote/">FCC vote analysis</a>.</li>
+      <li id="n4">Average video-calling commissions of ~39% (Minnesota) and ~32% (Michigan) of revenue. Prison Policy Initiative, <a href="https://www.prisonpolicy.org/blog/2024/04/11/michigan-minnesota/">Michigan &amp; Minnesota data</a>.</li>
+      <li id="n5">Virginia commissions exceeding $336,000 in 2018. Prison Policy Initiative, <a href="https://www.prisonpolicy.org/blog/2019/02/11/kickbacks-and-commissions/">On kickbacks and commissions</a>.</li>
+      <li id="n6">Commissary commission and markups (Florida 35.6%; Georgia, Missouri markups). Prison Legal News, <a href="https://www.prisonlegalnews.org/news/2025/jan/15/locked-priced-out-markups-and-kickbacks-prison-commissaries/">&ldquo;Locked In, Priced Out.&rdquo;</a></li>
+      <li id="n7">Sheriff Todd Entrekin, ~$750,000 in retained jail-food funds; beach-house purchase. <a href="https://www.npr.org/sections/thetwo-way/2018/03/14/593204274/alabama-sheriff-legally-took-750-000-meant-to-feed-inmates-bought-beach-house">NPR</a>; <a href="https://www.prisonlegalnews.org/news/2019/jan/8/alabama-sheriff-pockets-excess-jail-food-funds-buys-beach-house-loses-re-election-bid/">Prison Legal News</a>.</li>
+      <li id="n8">Arrest of the reporting source four days after publication. <a href="https://www.cbsnews.com/news/alabama-sheriff-legally-pocketed-750k-from-inmate-food-funds-bought-beach-house/">CBS News</a> (reporting on AL.com investigation).</li>
+      <li id="n9">Former Morgan County sheriff Greg Bartlett jailed over inmate-meal funds. <a href="https://www.npr.org/sections/thetwo-way/2018/03/14/593204274/alabama-sheriff-legally-took-750-000-meant-to-feed-inmates-bought-beach-house">NPR</a>.</li>
+      <li id="n10">Former Rutherford County, Tenn. Sheriff Robert Arnold, 50-month federal sentence; JailCigs scheme. <a href="https://www.justice.gov/usao-mdtn/pr/former-rutherford-county-sheriff-sentenced-federal-corruption-charges">U.S. Department of Justice</a>.</li>
+      <li id="n11">Mississippi recovery of $3.1M+ from commissary vendor over kickbacks to corrections commissioner. <a href="https://pestakeholder.org/reports/report-hig-capitals-prison-food-and-commissary-store-racket/">Private Equity Stakeholder Project</a>.</li>
+      <li id="n12">ViaPath / TouchPay terms: 180-day inactivity, forfeiture, refunds only while active; corporate-affiliate structure. ViaPath Technologies Terms of Use (TC20240502EN) and <a href="https://www.gettingout.com/contact-us/">GettingOut consumer disclosures</a>.</li>
+      <li id="n13">CFPB order against Global Tel Link/ViaPath, Telmate, and TouchPay; seizure of balances; ~575,000 accounts; restitution and penalty (Nov. 14, 2024). <a href="https://www.consumerfinance.gov/about-us/newsroom/cfpb-orders-global-tel-link-to-pay-3-million-for-illegally-freezing-and-draining-payments-accounts-for-people-who-are-incarcerated/">Consumer Financial Protection Bureau</a>.</li>
+      <li id="n14">One in three families in debt to maintain contact; 87% of the burden borne by women. Ella Baker Center, <a href="https://www.prisonlegalnews.org/news/publications/who-pays-true-cost-incarceration-families-ella-baker-center-human-rights-2015/">&ldquo;Who Pays?&rdquo;</a>; Minnesota legislative one-pager.</li>
+      <li id="n15">~$2.9 billion annual family spending on commissary and calls; ~$13,000 average in fines and fees. Prison Policy Initiative figures, reported in <a href="https://www.pressreader.com/usa/the-atlanta-journal-constitution/20191219/281724091449818">The Atlanta Journal-Constitution</a>.</li>
+      <li id="n16">Single-household spending example (Louisiana). <a href="https://www.pressreader.com/usa/the-atlanta-journal-constitution/20191219/281724091449818">The Atlanta Journal-Constitution</a>.</li>
+      <li id="n17">2024 FCC IPCS Order: lowered caps and banned site commissions, implementing the Martha Wright-Reed Act. <a href="https://www.prisonpolicy.org/blog/2024/07/18/fcc-vote/">Prison Policy Initiative</a>; <a href="https://www.fcc.gov/general/ipcs">FCC IPCS</a>.</li>
+      <li id="n18">FCC delay of enforcement to April 1, 2027, and revised higher interim caps. <a href="https://broadbandbreakfast.com/fcc-delays-prison-phone-rate-caps-until-2027/">Broadband Breakfast</a>; <a href="https://www.fcc.gov/general/ipcs">FCC IPCS</a>.</li>
+      <li id="n19">Senate Democrats' estimate of up to 83% fee increase versus the 2024 rule. <a href="https://www.duckworth.senate.gov/news/in-the-news/democrats-slam-fccs-decision-to-gut-prison-phone-call-price-caps">Office of Sen. Tammy Duckworth</a>.</li>
+      <li id="n20"><span class="case">Albert v. Global Tel*Link Corp.</span> (D. Md.); Fourth Circuit revived RICO claims (May 2023). <a href="https://www.cohenmilstein.com/case-study/albert-v-global-tellink-corp/">Cohen Milstein</a>; <a href="https://caselaw.findlaw.com/court/us-4th-circuit/2202034.html">FindLaw</a>.</li>
+      <li id="n21"><span class="case">Githieya v. Global Tel Link Corp.</span>, No. 1:15-cv-00986 (N.D. Ga.); class certified and settled (AdvancePay balance seizures). <a href="https://www.prnewswire.com/news-releases/anyone-who-used-global-tellink-services-to-receive-inmate-phone-calls-between-2011-and-2021-could-benefit-from-a-settlement-301465616.html">Settlement notice</a>.</li>
+    </ol>
+    <div class="colophon">
+      Saturday, May 30, 2026
+    </div>
+  </section>
+
+</div>
+
+<script>
+  (function(){
+    var bar=document.getElementById('progress');
+    function upd(){
+      var h=document.documentElement;
+      var scrolled=h.scrollTop||document.body.scrollTop;
+      var height=h.scrollHeight-h.clientHeight;
+      bar.style.width=(height>0?(scrolled/height*100):0)+'%';
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  })();
+</script>
+</body>
+</html>

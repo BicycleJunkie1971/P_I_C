@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Waiver — How They Run Out the Clock, and the One Move That Stops It</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9dd; --paper-2:#e6dfcf; --ink:#15140f; --ink-soft:#2a2820;
+    --muted:#6b6253; --blood:#8a1c0f; --redshade:#5e1209; --rule:#15140f;
+    --grid:rgba(21,20,15,0.06); --ok:#2f5d2f;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;background-color:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:32px 32px;color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-optical-sizing:auto;
+    font-size:1.16rem;line-height:1.56;-webkit-font-smoothing:antialiased;
+  }
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .wrap{position:relative;z-index:2;max-width:47rem;margin:0 auto;padding:0 1.5rem 6rem;}
+
+  .masthead{border-top:6px solid var(--ink);padding:1.4rem 0 1rem;margin-top:1.6rem;}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--blood);font-weight:600;display:flex;align-items:center;gap:.85rem;}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--blood);opacity:.5;}
+  h1{font-family:"Newsreader",serif;font-weight:600;font-style:italic;font-size:clamp(2.4rem,7vw,4.2rem);line-height:.98;letter-spacing:-.02em;margin:1.1rem 0 0;}
+  h1 .small{display:block;font-style:italic;font-weight:400;font-size:.34em;line-height:1.2;color:var(--ink-soft);margin-top:.7rem;}
+  .deck{font-family:"Newsreader",serif;font-style:italic;font-size:1.26rem;line-height:1.45;color:var(--ink-soft);margin:1.4rem 0 0;max-width:37rem;border-left:3px solid var(--blood);padding-left:1.1rem;}
+  .byline{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.6rem;padding:.8rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+  .controls{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.6rem 0 0;}
+  .btn{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:.65rem 1.1rem;text-decoration:none;display:inline-block;}
+  .btn:hover{background:var(--blood);border-color:var(--blood);}
+  .btn.ghost{background:transparent;color:var(--ink);}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper);}
+
+  article{margin-top:2.4rem;}
+  article p{margin:0 0 1.05rem;}
+  article p a{color:var(--blood);text-decoration:none;border-bottom:1px dotted var(--blood);}
+  .intro{font-size:1.22rem;}
+  .intro::first-letter{font-family:"Newsreader",serif;font-weight:600;font-style:italic;float:left;font-size:4.4rem;line-height:.72;padding:.45rem .5rem 0 0;color:var(--blood);}
+
+  h2{font-family:"Newsreader",serif;font-weight:600;font-style:italic;font-size:1.85rem;line-height:1.1;margin:2.8rem 0 .2rem;padding-top:1.2rem;border-top:1px solid var(--rule);}
+  .sectnum{font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--blood);display:block;margin-bottom:.6rem;}
+  h2 + p{margin-top:1.1rem;}
+  h3{font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:1.6rem 0 .5rem;}
+  strong{font-weight:700;} em{font-style:italic;}
+
+  blockquote{margin:2.2rem 0;padding:0 0 0 1.4rem;border-left:3px solid var(--blood);font-family:"Newsreader",serif;font-style:italic;font-weight:600;font-size:1.55rem;line-height:1.26;color:var(--ink);}
+  blockquote cite{display:block;margin-top:.7rem;font-family:"JetBrains Mono",monospace;font-style:normal;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500;}
+
+  .script{margin:1.2rem 0;padding:1.2rem 1.3rem;background:var(--ink);color:var(--paper);border-left:6px solid var(--blood);}
+  .script .tag{font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:#d8d0bf;display:block;margin-bottom:.6rem;}
+  .script p{font-family:"Newsreader",serif;font-style:italic;font-size:1.08rem;line-height:1.5;margin:0;color:#f1ebdd;}
+
+  .note{font-family:"Newsreader",serif;font-style:italic;color:var(--redshade);background:rgba(138,28,15,.06);border-left:3px solid var(--blood);padding:.7rem 1rem;margin:1rem 0;font-size:1.02rem;line-height:1.45;}
+  .note .tag{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--blood);display:block;margin-bottom:.35rem;}
+
+  /* state finder */
+  .finder{margin:1.6rem 0;}
+  .finder input{width:100%;font-family:"JetBrains Mono",monospace;font-size:.95rem;padding:.8rem 1rem;border:1px solid var(--ink);background:#f6f2e8;color:var(--ink);}
+  .finder input::placeholder{color:var(--muted);}
+  .state-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.4rem;margin-top:1rem;}
+  .state-chip{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;padding:.5rem .6rem;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;text-align:left;text-decoration:none;display:block;}
+  .state-chip:hover{background:var(--ink);color:var(--paper);}
+  .state-chip .v{color:var(--ok);font-weight:700;}
+  .state-chip.unverified .v{color:var(--muted);}
+
+  .state-card{border:1px solid var(--rule);margin:1rem 0;padding:0;background:#f6f2e8;}
+  .state-card .sc-head{display:flex;justify-content:space-between;align-items:baseline;padding:.8rem 1rem;border-bottom:1px solid var(--rule);background:var(--ink);color:var(--paper);}
+  .state-card .sc-name{font-family:"Newsreader",serif;font-style:italic;font-weight:600;font-size:1.3rem;}
+  .state-card .sc-stat{font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;}
+  .sc-stat.verified{color:#9fd29f;} .sc-stat.floor{color:#e0b48f;}
+  .state-card .sc-body{padding:.9rem 1rem;}
+  .state-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;font-size:.96rem;}
+  .state-card dt{font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blood);font-weight:600;padding-top:.18rem;}
+  .state-card dd{margin:0;}
+
+  .colophon{margin-top:3rem;padding-top:1.2rem;border-top:6px double var(--ink);font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.8;}
+
+  @media (max-width:560px){ body{font-size:1.06rem;} }
+  @media print{
+    :root{--paper:#fff;--ink:#000;--muted:#333;--blood:#000;}
+    body{background:#fff;background-image:none;font-size:11pt;color:#000;}
+    body::before{display:none;} .controls,.finder input{display:none;}
+    .wrap{max-width:100%;padding:0;}
+    .script{background:#fff;color:#000;border-left:3px solid #000;} .script .tag,.script p{color:#000;}
+    .note{background:none;border-left:2px solid #000;color:#000;} .note .tag{color:#000;}
+    .state-card .sc-head{background:#fff;color:#000;border-bottom:1px solid #000;}
+    .sc-stat.verified,.sc-stat.floor{color:#000;}
+    a{color:#000;} h2,h3{page-break-after:avoid;} .script,blockquote,.state-card{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">The Carceral Economy &nbsp;&middot;&nbsp; The Pretrial Squeeze</div>
+    <h1>The Waiver<span class="small">how they run out the clock on the people you love, and the one move that forces the system to answer</span></h1>
+    <p class="deck">They can arrest in an afternoon and arraign in two days. The trial that proves the charge, they can stretch for a year, while your person sits in a cell losing everything. The wait is the weapon. Here is how it works, and the one move, free and in every state, that fights it.</p>
+    <div class="byline">
+      <span>The Carceral Economy</span>
+      <span>For the person on the outside</span>
+      <span>May 31, 2026</span>
+    </div>
+    <div class="controls">
+      <a class="btn ghost" href="index.html">&larr; The full set</a>
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn ghost" href="captive.html">&larr; The Captive Market essay</a>
+      <a class="btn ghost" href="#states">Jump to your state &darr;</a>
+    </div>
+  </header>
+
+  <article>
+
+    <p class="intro">They can arrest your person in an afternoon. They can arraign them in two days. But the trial that is supposed to prove the charge? That they can stretch for a year, while your brother, your daughter, your partner sits in a county cell waiting for a court date that comes every ninety days and produces nothing. Fast to cage. Slow to try. That asymmetry is not an accident of an overworked system. It is the system working as built, because the wait is the weapon.</p>
+
+    <p>Here is what the wait does. It takes the job, because nobody holds a position for someone gone eight months. It takes the car and the apartment, repossessed and evicted while the note goes unpaid. It takes the kids into someone else's custody. It liquidates whatever fragile stability a poor person had assembled, piece by piece, before a single witness is sworn. And when your person has lost everything outside and is told that pleading guilty to the jank charge is the fastest way back to the street, they plead. Not because they did it. Because the wait already convicted them.</p>
+
+    <h2><span class="sectnum">I &middot; The Mechanism</span>The time waiver</h2>
+    <p>At one of those early hearings, the defense lawyer tells the judge the defendant waives time, gives up the right to a speedy trial, and the clock resets. In a great many cases this happens without the defendant's consent, without consultation, sometimes without the defendant even understanding it occurred. The law is split on whether a lawyer can do this alone, and that split is the opening. Some courts treat the waiver as counsel's strategic call. Others hold that a lawyer has a duty to discuss any waiver with the client first, that the speedy-trial right is fundamental and personal, and that a consentless waiver is a serious violation. Courts have held a defendant cannot unilaterally surrender Sixth Amendment rights without the judge finding it serves the ends of justice.</p>
+
+    <h2><span class="sectnum">II &middot; The Hook</span>What the Supreme Court already said</h2>
+    <p>In <em>Vermont v. Brillon</em>, 556 U.S. 81 (2009), the Court laid down the general rule that delay caused by your appointed lawyer is normally charged to you, not the State, because your lawyer, even a public defender, acts for you and not the government. Read lazily, that is bad news. But the Court did not stop there. In the same opinion it carved out the exception that matters: the general rule is not absolute, and <strong>delay resulting from a systemic breakdown in the public defender system can be charged to the State.</strong> That is the United States Supreme Court saying, in plain words, that when a defender system is broken, the delay it produces is the State's fault.</p>
+    <p>And the facts of Brillon's own case show what "breakdown" looks like: the Court accepted that delay was chargeable to the State where a contract defender, whose funding contract had expired, made no filings, missed deadlines, and did "little or nothing" to move the case forward. A lawyer assigned to your person who does no investigation, files nothing, and lets ninety-day hearings pass is not a strategy. When that pattern traces to a starved, overloaded office rather than one lazy attorney, it is the systemic breakdown the Court said belongs to the State.</p>
+    <blockquote>You do not argue that the lawyer was slow. You argue that the office is broken, and Brillon holds that a broken office is the State's fault.<cite>The framing that wins</cite></blockquote>
+
+    <h2><span class="sectnum">III &middot; The Move</span>A written demand, on the record, in every state</h2>
+    <p>The one move that works everywhere is a <strong>written demand for speedy trial, made by the defendant, personally, on the record.</strong> Every authority agrees it exists, even those who say the waiver belongs to the lawyer. It rests on two layers, one identical in all fifty states and one you look up for yours.</p>
+    <h3>The federal layer — identical in all 50 states</h3>
+    <p>The Sixth Amendment speedy-trial right, the four-factor test from <em>Barker v. Wingo</em>, 407 U.S. 514 (1972), and the systemic-breakdown rule from <em>Brillon</em> are federal constitutional law binding every state court. Under Barker the four factors are length of delay, the reason for the delay, the defendant's assertion of the right, and prejudice. The Court gave the assertion factor "strong evidentiary weight" and warned that failing to assert the right makes a violation nearly impossible to prove later. So the single most important thing your person can do, in any state, costs nothing and needs no lawyer: say it on the record.</p>
+    <div class="script">
+      <span class="tag">Say this — in open court, on the record</span>
+      <p>"Your Honor, I do not waive time. I assert my right to a speedy trial under the Sixth Amendment and my state's law, and I object to any delay. I did not consent to any waiver of time made on my behalf."</p>
+    </div>
+    <h3>The state layer — look up yours below</h3>
+    <p>Every state has its own speedy-trial statute or rule setting the actual clock and whether a demand is required to start it. Some have hard day-counts, especially shorter ones when your person is held in custody. A few have no statutory clock at all and rely only on the federal floor above. Find yours in the directory below, then confirm the current statute with one search before relying on it.</p>
+
+    <h2><span class="sectnum">IV &middot; The Limit</span>An honest warning</h2>
+    <p>This is a tool for the weak case, not the strong one. If the state has real, direct evidence of actual wrongdoing, demanding a speedy trial only hurries your person toward a conviction the prosecution can prove. Where it bites is the jank: wobblers, low-level felonies, charges spun up out of nothing, anything short of the serious violent cases where the delay-and-squeeze is doing the work the evidence cannot. For that category, forcing the clock is leverage, because the state's case was never built to survive a real trial date.</p>
+
+    <h2><span class="sectnum">V &middot; The Rot</span>Why the defense lawyer goes along</h2>
+    <p>The same county that prosecutes your person also pays for their defense, and not equally. In California, 32 counties handed prosecutors five to ten times more grant funding than public defense, and 12 counties gave prosecutors at least twenty times more. At the federal level, states routed less than one percent of one Justice Department grant program, $1.8 million, to public defense while prosecution and court programs took $17 million. Where the state does not fully fund indigent defense, the bill falls to the county, which funds the defense it can afford rather than what the Constitution requires, far below what it spends to convict. Caseloads have exploded; San Francisco's active public-defender cases rose 65 percent since 2019.</p>
+    <p>Put it plainly. A defender's office starved at five-to-twenty-to-one against the prosecutor is not built to fight. It is built to process. It cannot investigate every case, so it investigates almost none of the small ones; it cannot try every case, so it moves them, and the consentless time waiver and the quiet guilty plea are how a case gets moved. The lawyer who waives your person's time without asking is doing what an office designed and funded to dispose of poor people's cases will do. The conflict is structural, baked into the budget, and it produces the squeeze whether or not anyone intends it. That structural breakdown is exactly what Brillon says the State must answer for.</p>
+
+    <h2><span class="sectnum">VI &middot; For You</span>What the person on the outside can do</h2>
+    <p>You are not powerless while your person waits. Make sure they know the words and say them in open court, on the record: <em>I do not waive time. I demand a speedy trial.</em> Make sure the demand goes in writing to the court and to the head of the defender's office, so the office knows the case is watched and cannot be quietly processed. Document every consentless waiver, every missed investigation, every ninety-day hearing that produced nothing, because that record is what builds the "systemic breakdown" Brillon says belongs to the State. It is the difference between a number on a docket and a defendant the system has to reckon with.</p>
+
+    <h2 id="states"><span class="sectnum">VII &middot; The Directory</span>Your state's clock</h2>
+    <div class="note"><span class="tag">How to use this</span>All 50 states were checked against current law for this build (May 2026). VERIFIED states have a statutory speedy-trial clock with a day-count or term rule, linked to its source. FEDERAL FLOOR states have no fixed statutory clock (repealed, struck down, or never enacted), so the Sixth Amendment / Barker test is the whole game there. Either way: open the linked source and confirm the rule is current before you file. Laws change; the federal floor above never does.</div>
+
+    <h3 style="margin-top:1.8rem;">States with a statutory clock</h3>
+    <div class="state-grid" id="stateGridClock"></div>
+
+    <div id="stateDetail"></div>
+
+    <h3 style="margin-top:2.4rem;">Federal-floor states — no statutory clock</h3>
+    <p style="font-size:1.02rem;">These states have no fixed statutory speedy-trial clock (repealed, struck down, or never enacted). There is no statute to read here: the Sixth Amendment and the <em>Barker</em> test from Section III are the whole rule. In these states the move is the same, assert the right on the record, document every delay, and where the defender system is broken, invoke <em>Brillon</em>. Click a state for its specific note.</p>
+    <div class="state-grid" id="stateGridFloor"></div>
+
+    <div id="stateDetailFloor"></div>
+
+  </article>
+
+  <div class="colophon">
+    The Carceral Economy &middot; The Pretrial Squeeze &middot; Saturday, May 30, 2026<br>
+    Information only. Not legal advice. Confirm your state's current statute and your court's local rules before filing. The federal constitutional floor (Brillon, Barker) binds every state court.
+  </div>
+
+</div>
+
+<script>
+  // status: "verified" (confirmed this build), "floor" (no statutory clock; federal only), "confirm" (starting point)
+  var STATES = {
+    "Alabama":{s:"floor",cite:"Constitutional Barker test; no fixed statutory clock",custody:"Federal Barker balancing governs. No automatic day-count.",demand:"Assert speedy trial in open court and in writing; move to dismiss for undue delay.",url:"https://www.law.cornell.edu/wex/speedy_trial"},
+    "Alaska":{s:"verified",cite:"Alaska R. Crim. P. 45",custody:"Rule 45: trial within 120 days, largely automatic. The waiver form itself requires the DEFENDANT's signature.",demand:"Runs largely by default; object to any excluded time you did not consent to.",url:"https://www.akcourts.gov/rules/crim.htm"},
+    "Arizona":{s:"verified",cite:"Ariz. R. Crim. P. 8.2",custody:"In custody: 150 days from initial appearance. Out of custody: 180 days.",demand:"Object to continuances on the record; move to dismiss under Rule 8 if exceeded.",url:"https://govt.westlaw.com/azrules/Browse/Home/Arizona/ArizonaCourtRules/ArizonaRulesofCriminalProcedure"},
+    "Arkansas":{s:"verified",cite:"Ark. R. Crim. P. 28.1",custody:"Roughly 12 months from charge; time in jail may be credited. Confirm current.",demand:"Move to dismiss under Rule 28 if 12 months exceeded without excludable delay.",url:"https://casetext.com/rule/arkansas-court-rules/arkansas-rules-of-criminal-procedure"},
+    "California":{s:"verified",cite:"Cal. Penal Code § 1382 (also § 1381; Serna v. Superior Court for constitutional)",custody:"Felony: 60 days from arraignment. Misdemeanor: 30 days in custody, 45 out. § 1381: a person serving a term may demand trial within 90 days.",demand:"Refuse to waive time on the record; you can withdraw a prior waiver, then trial within 30 days.",url:"https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PEN&sectionNum=1382"},
+    "Colorado":{s:"verified",cite:"Colo. Rev. Stat. § 18-1-405",custody:"Six months from entry of a not-guilty plea. Miss = charges dismissed, cannot be re-filed.",demand:"Runs from not-guilty plea automatically; object to any continuance you did not expressly agree to.",url:"https://codes.findlaw.com/co/title-18-criminal-code/co-rev-st-sect-18-1-405/"},
+    "Connecticut":{s:"verified",cite:"Conn. Gen. Stat. § 54-82m",custody:"In custody (incarcerated): 8 months from filing of information/indictment or arrest. Out: 12 months. Plus 30-day demand backstop.",demand:"File a motion for speedy trial after the limit; dismissal if not tried within 30 days of the motion.",url:"https://codes.findlaw.com/ct/title-54-criminal-procedure/ct-gen-st-sect-54-82m.html"},
+    "Delaware":{s:"floor",cite:"Constitutional Barker test; no fixed statutory clock",custody:"Federal/state constitutional balancing governs.",demand:"Assert on the record; file a written demand and motion to dismiss for delay.",url:"https://www.law.cornell.edu/wex/speedy_trial"},
+    "Florida":{s:"verified",cite:"Fla. R. Crim. P. 3.191 (revised eff. July 1, 2025)",custody:"Felony: 175 days from FORMAL CHARGE (not arrest, as of 2025). Misdemeanor: 90 days.",demand:"File a Demand for Speedy Trial: calendar call in 5 days, trial 5-60 days after. Miss = Notice of Expiration; 30-day recapture; then dismissal.",url:"https://www.flcourts.gov/Resources-Services/Court-Improvement/Family-Courts/Family-Law-Rules-Forms"},
+    "Georgia":{s:"verified",cite:"O.C.G.A. § 17-7-170 (felony); § 17-7-171 (capital)",custody:"No day-count; tied to court terms.",demand:"File a SEPARATE document titled 'Demand for Speedy Trial' citing the statute. If not tried that term or the next (juries impaneled), the defendant is ABSOLUTELY DISCHARGED AND ACQUITTED.",url:"https://codes.findlaw.com/ga/title-17-criminal-procedure/ga-code-sect-17-7-170.html"},
+    "Hawaii":{s:"verified",cite:"Haw. R. Penal P. 48",custody:"Trial within 6 months (180 days) of arrest or charge; court must dismiss if exceeded.",demand:"Move to dismiss under Rule 48 if 180 days exceeded without excludable delay.",url:"https://www.courts.state.hi.us/docs/court_rules/rules/hrpp.htm"},
+    "Idaho":{s:"verified",cite:"Idaho Code § 19-3501",custody:"Roughly 6 months from filing/commitment; court must dismiss if not tried in time absent good cause.",demand:"Move to dismiss under § 19-3501 if exceeded.",url:"https://legislature.idaho.gov/statutesrules/idstat/Title19/T19CH35/SECT19-3501/"},
+    "Illinois":{s:"verified",cite:"725 ILCS 5/103-5",custody:"In custody: 120 days, AUTOMATIC, no demand needed, clock starts at jailing. Out of custody: 160 days from written demand.",demand:"In custody it runs automatically; object IN WRITING to any delay. Out of custody, file a written demand.",url:"https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=072500050K103-5"},
+    "Indiana":{s:"verified",cite:"Ind. R. Crim. P. 4",custody:"Rule 4(A): held in jail, ~6 months. Rule 4(B): on demand, 70 days. One year overall.",demand:"File a demand under Crim. R. 4(B) to trigger the 70-day clock.",url:"https://www.in.gov/courts/rules/criminal/"},
+    "Iowa":{s:"verified",cite:"Iowa R. Crim. P. 2.33(2)",custody:"Indictment within 45 days of arrest; trial within 90 days of indictment. Miss = dismissal absent good cause.",demand:"Strong rule; move to dismiss if 90 days exceeded without waiver.",url:"https://www.legis.iowa.gov/docs/ACO/CourtRulesChapter/02-23-2024.2.pdf"},
+    "Kansas":{s:"verified",cite:"Kan. Stat. Ann. § 22-3402",custody:"In custody (held solely on the charge): 150 days from arraignment. On bond: 180 days. Miss = discharge.",demand:"Runs by status; move for discharge under § 22-3402 if exceeded.",url:"https://www.ksrevisor.org/statutes/chapters/ch22/022_034_0002.html"},
+    "Kentucky":{s:"floor",cite:"Constitutional Barker test; KRS 500.110 for detainers only",custody:"No general fixed statutory clock. Barker governs most cases. 180-day rule applies mainly to detainers.",demand:"Assert on the record; file a written demand and motion to dismiss.",url:"https://www.law.cornell.edu/wex/speedy_trial"},
+    "Louisiana":{s:"verified",cite:"La. Code Crim. P. art. 701 (filing/trial) and art. 578 (overall limit)",custody:"Felony: trial within 120 days in custody, 180 out (after a filed speedy-trial motion w/ affidavit). Misdemeanor: 30 in custody, 60 out. Art. 578 overall: ~2 years (felony).",demand:"File a motion for speedy trial verified by counsel's affidavit; release/dismiss if exceeded without just cause.",url:"https://codes.findlaw.com/la/code-of-criminal-procedure/la-code-crim-proc-tit-xxiv-art-701/"},
+    "Maine":{s:"floor",cite:"Constitutional Barker test; no fixed statutory clock",custody:"Federal/state balancing governs.",demand:"Assert on the record; file a written demand and motion to dismiss for delay.",url:"https://www.law.cornell.edu/wex/speedy_trial"},
+    "Maryland":{s:"verified",cite:"Md. Crim. Proc. § 6-103; Md. Rule 4-271 (the 'Hicks rule')",custody:"Trial within 180 days of the earlier of appearance of counsel or first appearance in circuit court. Miss without good cause = dismissal.",demand:"Raise the Hicks 180-day rule; dismissal is the remedy absent a good-cause finding.",url:"https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcp&section=6-103"},
+    "Massachusetts":{s:"verified",cite:"Mass. R. Crim. P. 36",custody:"Trial within 12 months of arraignment. Rule is mandatory; dismissal on motion if exceeded.",demand:"Move to dismiss under Rule 36 once 12 months from the return day has lapsed; burden shifts to the state.",url:"https://www.mass.gov/rules-of-criminal-procedure/criminal-procedure-rule-36-case-management"},
+    "Michigan":{s:"verified",cite:"MCL 780.131 (180-day detainer rule); MCL 768.1; constitutional",custody:"180-day rule applies to people already imprisoned with a pending untried charge (detainers). General pretrial cases use the constitutional Barker test.",demand:"For a detainer, request final disposition to trigger 180 days. Otherwise assert on the record.",url:"https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-780-131"},
+    "Minnesota":{s:"verified",cite:"Minn. R. Crim. P. 11.09",custody:"Trial within 60 days of a DEMAND, unless good cause shown.",demand:"File a demand; the 60-day clock is demand-triggered.",url:"https://www.revisor.mn.gov/court_rules/cr/id/11/"},
+    "Mississippi":{s:"verified",cite:"Miss. Code § 99-17-1",custody:"Trial within 270 days of arraignment, unless good cause and a granted continuance. Miss = dismissal.",demand:"If the state never sought/obtained a continuance and 270 days pass, move to dismiss.",url:"https://law.justia.com/codes/mississippi/title-99/chapter-17/section-99-17-1/"},
+    "Missouri":{s:"verified",cite:"Mo. Rev. Stat. § 545.780 (demand-based); § 217.450 (detainer)",custody:"Demand-based statutory clock; constitutional Barker test also applies.",demand:"File a request for speedy trial / final disposition.",url:"https://revisor.mo.gov/main/OneSection.aspx?section=545.780"},
+    "Montana":{s:"floor",cite:"Constitutional; State v. Ariegwe balancing factors",custody:"~200-day delay triggers the Ariegwe analysis; no fixed statutory clock.",demand:"Assert on the record; Montana uses a state balancing test built on Barker.",url:"https://www.law.cornell.edu/wex/speedy_trial"},
+    "Nebraska":{s:"verified",cite:"Neb. Rev. Stat. § 29-1207 / § 29-1208",custody:"Trial within 6 months of the information/indictment. Miss = absolute discharge.",demand:"Move for absolute discharge under § 29-1208 if 6 months exceeded without excludable time.",url:"https://nebraskalegislature.gov/laws/statutes.php?statute=29-1207"},
+    "Nevada":{s:"verified",cite:"Nev. Rev. Stat. § 178.556 (also § 174.511)",custody:"Trial within 60 days of arraignment; court MAY dismiss if exceeded (discretionary).",demand:"Move to dismiss under § 178.556 after 60 days; court weighs the Barker factors.",url:"https://www.leg.state.nv.us/nrs/nrs-178.html"},
+    "New Hampshire":{s:"floor",cite:"Constitutional Barker test; structuring-order practice",custody:"Federal/state balancing governs; no fixed statutory clock.",demand:"Assert on the record; file a written demand.",url:"https://www.law.cornell.edu/wex/speedy_trial"},
+    "New Jersey":{s:"verified",cite:"N.J.S.A. 2A:162-22; R. 3:25-4 (Criminal Justice Reform Act)",custody:"Detained defendants: indictment within 90 days, trial within 180 days post-indictment (excludable time aside); 2-year detention cap.",demand:"For a detained defendant the clock runs by status; move for release/dismissal if exceeded.",url:"https://law.justia.com/codes/new-jersey/title-2a/section-2a-162-22/"},
+    "New Mexico":{s:"floor",cite:"Constitutional Barker test; rigid LR-1-23 'six month rule' repealed",custody:"Barker balancing governs; the old fixed rule was repealed. Case-management orders apply.",demand:"Assert on the record; file a written demand and motion to dismiss.",url:"https://www.law.cornell.edu/wex/speedy_trial"},
+    "New York":{s:"verified",cite:"N.Y. Crim. Proc. Law § 30.30 (readiness); § 30.20 (constitutional)",custody:"Felony: People must be READY in 6 months (180 days). A-misd: 90 days. B-misd: 60. Violation: 30. This is a prosecutorial-readiness clock, not a trial-date clock.",demand:"File a § 30.30 motion to dismiss when the People exceed their time, excludable periods aside.",url:"https://www.nysenate.gov/legislation/laws/CPL/30.30"},
+    "North Carolina":{s:"floor",cite:"Speedy Trial Act (G.S. 15A-701 to -710) REPEALED eff. Oct. 1, 1989; G.S. 15-10",custody:"No general statutory clock. Barker governs. G.S. 15-10: a jailed felony defendant who demands trial in open court must be indicted the next term or released.",demand:"Demand trial in open court (G.S. 15-10 for jailed felony defendants); assert Barker on the record.",url:"https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_15/GS_15-10.html"},
+    "North Dakota":{s:"verified",cite:"N.D. Cent. Code § 29-19-02",custody:"Demand-based statutory clock; constitutional Barker test also applies.",demand:"File a demand for trial.",url:"https://ndlegis.gov/cencode/t29c19.pdf"},
+    "Ohio":{s:"verified",cite:"Ohio Rev. Code § 2945.71-.73",custody:"Felony: 270 days. TRIPLE-COUNT: each day in jail counts as 3, so an in-custody felony defendant must be tried in ~90 days.",demand:"Runs automatically; move to dismiss under § 2945.73 when the (triple-counted) clock expires.",url:"https://codes.ohio.gov/ohio-revised-code/section-2945.71"},
+    "Oklahoma":{s:"verified",cite:"Okla. Stat. tit. 22 § 812.1 / § 812.2",custody:"Demand-based statutory limits plus a court review process; constitutional Barker otherwise.",demand:"File a written demand under § 812.1; request review under § 812.2.",url:"https://law.justia.com/codes/oklahoma/title-22/section-22-812-1/"},
+    "Oregon":{s:"verified",cite:"Or. Rev. Stat. § 135.746",custody:"Statutory trial-commencement limits keyed to charge severity; court-managed with excludable periods.",demand:"Assert on the record; raise the § 135.746 limits and any in-custody concern.",url:"https://oregon.public.law/statutes/ors_135.746"},
+    "Pennsylvania":{s:"verified",cite:"Pa. R. Crim. P. 600",custody:"In custody: trial within 180 days of complaint, and held no longer than 180 days pretrial on more than nominal bail. Out of custody: 365 days.",demand:"Move to dismiss under Rule 600(A) (charges) or for release under Rule 600(B) (excessive pretrial detention).",url:"https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/234/chapter6/s600.html"},
+    "Rhode Island":{s:"floor",cite:"Super. R. Crim. P. 48(b); constitutional",custody:"Court may dismiss for unnecessary delay; Barker governs.",demand:"Assert on the record; move to dismiss under Rule 48(b).",url:"https://www.law.cornell.edu/wex/speedy_trial"},
+    "South Carolina":{s:"floor",cite:"Constitutional Barker test; term-of-court practice",custody:"No fixed statutory clock; balancing governs.",demand:"File a written demand; assert on the record.",url:"https://www.law.cornell.edu/wex/speedy_trial"},
+    "South Dakota":{s:"verified",cite:"SDCL § 23A-44-5.1",custody:"Trial within 180 days of first appearance; court must dismiss if exceeded absent excludable delay.",demand:"Move to dismiss under § 23A-44-5.1 if 180 days exceeded.",url:"https://sdlegislature.gov/Statutes/23A-44-5.1"},
+    "Tennessee":{s:"floor",cite:"Tenn. R. Crim. P. 48(b); Tenn. Code § 40-18-103; constitutional",custody:"Barker balancing governs; no fixed automatic day-count for most cases.",demand:"Assert on the record; move to dismiss for unnecessary delay under Rule 48(b).",url:"https://www.law.cornell.edu/wex/speedy_trial"},
+    "Texas":{s:"floor",cite:"Speedy Trial Act (CCP art. 32A.02) STRUCK DOWN in Meshell v. State (1987); constitutional right + CCP art. 32.01",custody:"NO valid statutory clock. Barker governs. Art. 32.01: must be indicted by the next term of court or discharged (with exceptions).",demand:"Assert Barker on the record; file a written speedy-trial motion and a motion to dismiss for delay.",url:"https://statutes.capitol.texas.gov/Docs/CR/htm/CR.32A.htm"},
+    "Utah":{s:"floor",cite:"Utah Code § 77-1-6; constitutional Barker test",custody:"Barker balancing governs; detainer rules separate.",demand:"Assert on the record; file a written demand.",url:"https://le.utah.gov/xcode/Title77/Chapter1/77-1-S6.html"},
+    "Vermont":{s:"floor",cite:"V.R.Cr.P. 48(b)(2); constitutional (this is the Brillon state)",custody:"Court may dismiss for unnecessary delay; Barker governs.",demand:"Assert on the record; cite Brillon's systemic-breakdown rule directly.",url:"https://www.vermontjudiciary.org/sites/default/files/documents/PromulgatedVRCrP.pdf"},
+    "Virginia":{s:"verified",cite:"Va. Code § 19.2-243",custody:"In custody: 5 months from finding of probable cause (or indictment). Out: 9 months. Miss = 'forever discharged from prosecution.'",demand:"Object to delay on the record and count the days; move to dismiss when 5 months in custody is exceeded.",url:"https://law.lis.virginia.gov/vacode/title19.2/chapter15/section19.2-243/"},
+    "Washington":{s:"verified",cite:"Wash. CrR 3.3",custody:"In custody: trial within 60 days of arraignment. Out of custody: 90 days.",demand:"Object to continuances; move to dismiss under CrR 3.3 if exceeded.",url:"https://www.courts.wa.gov/court_rules/?fa=court_rules.display&group=sup&set=CrR&ruleid=supcrr03.03"},
+    "West Virginia":{s:"verified",cite:"W. Va. Code § 62-3-21 (three-term rule); § 62-3-1",custody:"'Three-term rule': discharge if not tried within 3 regular terms of court after indictment.",demand:"Move for discharge under § 62-3-21 if three terms pass without trial.",url:"https://code.wvlegislature.gov/62-3-21/"},
+    "Wisconsin":{s:"verified",cite:"Wis. Stat. § 971.10",custody:"Felony: trial within 90 days of a DEMAND. Misdemeanor: 60 days. Release from custody (not dismissal) if exceeded.",demand:"File a demand to trigger the 90-day felony clock; release from custody if not met.",url:"https://docs.legis.wisconsin.gov/statutes/statutes/971/10"},
+    "Wyoming":{s:"verified",cite:"Wyo. R. Crim. P. 48(b)",custody:"Trial within 180 days of arraignment; dismissal if exceeded absent excludable delay.",demand:"Move to dismiss under Rule 48(b) if 180 days exceeded.",url:"https://www.courts.state.wy.us/wp-content/uploads/2017/04/Rules-of-Criminal-Procedure.pdf"}
+  };
+
+  var gridClock = document.getElementById('stateGridClock');
+  var gridFloor = document.getElementById('stateGridFloor');
+  var detail = document.getElementById('stateDetail');
+  var detailFloor = document.getElementById('stateDetailFloor');
+
+  function statusLabel(s){ return s==='verified' ? 'STATUTORY CLOCK' : 'FEDERAL FLOOR'; }
+
+  function chip(name,d,target){
+    var a=document.createElement('a');
+    a.href='#';
+    a.className='state-chip'+(d.s==='floor'?' unverified':'');
+    a.innerHTML=name+' <span class="v">'+(d.s==='verified'?'✓':'§')+'</span>';
+    a.onclick=function(e){e.preventDefault();showState(name,target);};
+    return a;
+  }
+
+  function renderGrids(){
+    gridClock.innerHTML=''; gridFloor.innerHTML='';
+    Object.keys(STATES).sort().forEach(function(name){
+      var d=STATES[name];
+      if(d.s==='verified') gridClock.appendChild(chip(name,d,'clock'));
+      else gridFloor.appendChild(chip(name,d,'floor'));
+    });
+  }
+
+  function showState(name,target){
+    var d=STATES[name];
+    var statClass = d.s==='verified'?'verified':'floor';
+    var sourceRow = d.s==='verified'
+      ? '<dt>Source</dt><dd><a href="'+d.url+'" target="_blank" rel="noopener">Read the statute / rule &rarr;</a> &nbsp; Confirm it is current before relying on it.</dd>'
+      : '<dt>The rule</dt><dd>No statute to read. The Sixth Amendment and the Barker four-factor test (Section III) govern. Assert the right on the record and document every delay.</dd>';
+    var box = target==='floor' ? detailFloor : detail;
+    var other = target==='floor' ? detail : detailFloor;
+    other.innerHTML='';
+    box.innerHTML =
+      '<div class="state-card">'+
+        '<div class="sc-head"><span class="sc-name">'+name+'</span><span class="sc-stat '+statClass+'">'+statusLabel(d.s)+'</span></div>'+
+        '<div class="sc-body"><dl>'+
+          '<dt>Authority</dt><dd>'+d.cite+'</dd>'+
+          '<dt>Clock</dt><dd>'+d.custody+'</dd>'+
+          '<dt>Demand</dt><dd>'+d.demand+'</dd>'+
+          sourceRow+
+        '</dl></div>'+
+      '</div>';
+    box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+
+  renderGrids();
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Carceral Economy — A Two-Sided Reckoning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9dd; --paper-2:#e6dfcf; --ink:#15140f; --ink-soft:#2a2820;
+    --muted:#6b6253; --blood:#8a1c0f; --redshade:#5e1209; --rule:#15140f;
+    --grid:rgba(21,20,15,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;background-color:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:32px 32px;color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-optical-sizing:auto;
+    font-size:1.18rem;line-height:1.56;-webkit-font-smoothing:antialiased;
+  }
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .wrap{position:relative;z-index:2;max-width:48rem;margin:0 auto;padding:0 1.5rem 6rem;}
+
+  .masthead{border-top:6px solid var(--ink);padding:1.4rem 0 1rem;margin-top:1.6rem;}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--blood);font-weight:600;display:flex;align-items:center;gap:.85rem;}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--blood);opacity:.5;}
+  h1{font-family:"Newsreader",serif;font-weight:600;font-style:italic;font-size:clamp(2.6rem,8vw,4.6rem);line-height:.96;letter-spacing:-.02em;margin:1.1rem 0 0;}
+  h1 .small{display:block;font-style:italic;font-weight:400;font-size:.32em;line-height:1.2;color:var(--ink-soft);margin-top:.7rem;}
+  .deck{font-family:"Newsreader",serif;font-style:italic;font-size:1.3rem;line-height:1.45;color:var(--ink-soft);margin:1.5rem 0 0;max-width:37rem;border-left:3px solid var(--blood);padding-left:1.1rem;}
+  .byline{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.8rem;padding:.8rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+
+  article{margin-top:2.6rem;}
+  article p{margin:0 0 1.1rem;}
+  .lede{font-size:1.24rem;}
+  .lede::first-letter{font-family:"Newsreader",serif;font-weight:600;font-style:italic;float:left;font-size:4.6rem;line-height:.72;padding:.45rem .5rem 0 0;color:var(--blood);}
+
+  h2{font-family:"Newsreader",serif;font-weight:600;font-style:italic;font-size:1.95rem;line-height:1.08;margin:3rem 0 .3rem;padding-top:1.2rem;border-top:1px solid var(--rule);}
+  .sectnum{font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--blood);display:block;margin-bottom:.6rem;}
+
+  .face{border:1px solid var(--rule);margin:1.4rem 0;}
+  .face-head{background:var(--ink);color:var(--paper);padding:1rem 1.2rem;}
+  .face-tag{font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:#d8d0bf;display:block;margin-bottom:.4rem;}
+  .face-title{font-family:"Newsreader",serif;font-style:italic;font-weight:600;font-size:1.7rem;line-height:1.05;}
+  .face-body{padding:1.1rem 1.2rem;}
+  .face-body p{margin:0 0 .9rem;font-size:1.05rem;}
+  .piece{display:block;border-top:1px solid var(--rule);padding:.85rem 0 .6rem;text-decoration:none;color:var(--ink);}
+  .piece:first-of-type{border-top:1px dashed var(--rule);margin-top:.6rem;}
+  .piece:hover .piece-name{color:var(--blood);text-decoration:underline;}
+  .piece-name{font-family:"Newsreader",serif;font-style:italic;font-weight:600;font-size:1.2rem;color:var(--ink);}
+  .piece-name .arw{color:var(--blood);}
+  .piece-desc{font-size:.96rem;color:var(--ink-soft);margin:.2rem 0 0;}
+  .piece-kind{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blood);font-weight:600;}
+
+  strong{font-weight:700;} em{font-style:italic;}
+
+  .disclaimer{margin:2.6rem 0 0;padding:1.3rem 1.4rem;background:var(--ink);color:var(--paper);border-left:6px solid var(--blood);}
+  .disclaimer .tag{font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:#d8d0bf;display:block;margin-bottom:.6rem;}
+  .disclaimer p{font-family:"Newsreader",serif;font-style:italic;font-size:1.02rem;line-height:1.5;margin:0 0 .7rem;color:#f1ebdd;}
+  .disclaimer p:last-child{margin-bottom:0;}
+
+  .colophon{margin-top:3rem;padding-top:1.2rem;border-top:6px double var(--ink);font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.8;}
+
+  @media (max-width:560px){ body{font-size:1.08rem;} }
+  @media print{
+    :root{--paper:#fff;--ink:#000;--muted:#333;--blood:#000;}
+    body{background:#fff;background-image:none;color:#000;}
+    body::before{display:none;}
+    .face-head,.disclaimer{background:#fff;color:#000;border:1px solid #000;}
+    .face-tag,.face-title,.disclaimer .tag,.disclaimer p{color:#000;}
+    a{color:#000;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">A Set in Five Parts</div>
+    <h1>The Carceral Economy<span class="small">a two-sided reckoning with the business of locking people up, and the tools to fight back from either side of the wall</span></h1>
+    <p class="deck">The American criminal system extracts from the poor in two directions at once: it bleeds money from the people on the outside who love someone inside, and it bleeds time and freedom from the people held within. Same machine, two faces. This is a record of both, and a set of working tools for each.</p>
+    <div class="byline">
+      <span>The Carceral Economy</span>
+      <span>Two polemics &middot; Three tools</span>
+      <span>May 31, 2026</span>
+    </div>
+  </header>
+
+  <article>
+
+    <p class="lede">Follow the money and you find the same logic running through every part of the system. A county arrests, jails, and prosecutes, and at each step a private contractor or the county itself takes a cut: off the phone call, off the commissary account, off the wait, off the plea. The people who pay are almost never the ones with means. They are poor families on the outside and poor defendants on the inside, hit from two sides of the same wall. This set takes both sides in turn. Each is its own argument. Each comes with the means to do something about it.</p>
+
+    <h2><span class="sectnum">Face One &middot; The Money</span>The people outside who pay to stay connected</h2>
+    <p>The first polemic is about extraction by the dollar. Two private-equity-owned companies control most of the prison-telecom market and have turned a phone call home into a metered toll: marked up, kicked back to the facility, and engineered so that the money you load is held, skimmed, and forfeited if you go quiet. A federal regulator has already caught these companies draining hundreds of thousands of accounts. The bill falls overwhelmingly on poor women keeping a family tethered to someone inside.</p>
+
+    <div class="face">
+      <div class="face-head">
+        <span class="face-tag">Polemic One &middot; The argument</span>
+        <span class="face-title">The Captive Market</span>
+      </div>
+      <div class="face-body">
+        <p>How the prison-telecom and commissary racket bills the people who love the incarcerated, then keeps the change, with the kickback contracts, the forfeiture machine, and the federal betrayal laid out in full.</p>
+        <a class="piece" href="captive.html">
+          <span class="piece-kind">Essay</span><br>
+          <span class="piece-name">Read: The Captive Market <span class="arw">&rarr;</span></span>
+          <span class="piece-desc">The investigation. Start here for the money side.</span>
+        </a>
+        <a class="piece" href="fight.html">
+          <span class="piece-kind">Tool &middot; Regulatory</span><br>
+          <span class="piece-name">How to Make Them Answer <span class="arw">&rarr;</span></span>
+          <span class="piece-desc">A step-by-step playbook for filing free complaints with the agencies that regulate these companies. No lawyer needed.</span>
+        </a>
+        <a class="piece" href="1983.html">
+          <span class="piece-kind">Tool &middot; Litigation</span><br>
+          <span class="piece-name">The § 1983 Complaint Template <span class="arw">&rarr;</span></span>
+          <span class="piece-desc">A fill-in federal civil-rights complaint built to survive the doctrines that kill these cases.</span>
+        </a>
+      </div>
+    </div>
+
+    <h2><span class="sectnum">Face Two &middot; The Time</span>The accused and the imprisoned who pay with their freedom</h2>
+    <p>The second polemic is a wholly separate argument on the same line. It is about extraction by the clock: the pretrial squeeze that keeps a person caged on a low-level charge for a year while the case goes nowhere, until they plead guilty just to get out from under it. It is aimed at two people, the accused sitting in jail awaiting a trial that never comes, and the convicted who were processed by a defender system too starved to fight. The Supreme Court itself, in <em>Vermont v. Brillon</em>, named the systemic breakdown that makes this the State's fault. This piece carries its argument and its remedy in one.</p>
+
+    <div class="face">
+      <div class="face-head">
+        <span class="face-tag">Polemic Two &middot; The argument and the move</span>
+        <span class="face-title">The Waiver</span>
+      </div>
+      <div class="face-body">
+        <p>How they run out the clock on the people you love, why the defender system is built to let them, and the one move, free and available in every state, that forces the system to answer. Includes a 50-state directory of the speedy-trial clock.</p>
+        <a class="piece" href="waiver.html">
+          <span class="piece-kind">Essay + Tool</span><br>
+          <span class="piece-name">Read: The Waiver <span class="arw">&rarr;</span></span>
+          <span class="piece-desc">The pretrial-squeeze argument and the written-demand move, with every state's clock.</span>
+        </a>
+      </div>
+    </div>
+
+    <h2><span class="sectnum">The Throughline</span>One machine, two faces</h2>
+    <p>These two polemics stand apart, but they describe one beast. A county that arrests people for low-level nonsense to drive revenue and clearance numbers is the same county that profits from the phone contract, starves the public defender, and lets the wait do the work the evidence cannot. The money side and the time side are not separate problems. They are the same machine, billing the same people, from both sides of the wall. Read either face first. They reinforce each other.</p>
+
+    <div class="disclaimer">
+      <span class="tag">Read this before you use any of it</span>
+      <p>None of this is legal advice, and nothing here creates an attorney-client relationship. These are essays and self-help tools written for people who often cannot afford a lawyer, not a substitute for one. The templates are starting points, not finished filings.</p>
+      <p>The law changes, and it differs by state and by court. Every statute, rule, and case cited here should be confirmed as current against its primary source before you rely on it or file anything. A wrong or outdated citation in a court filing can carry real consequences. When you can get a lawyer, get one.</p>
+      <p>The factual claims in these pieces are sourced to public records and reporting current as of May 2026. The regulatory and constitutional landscape, especially the FCC rate rules and federal enforcement, is actively shifting; verify before citing anything as the present state of the law.</p>
+    </div>
+
+  </article>
+
+  <div class="colophon">
+    The Carceral Economy &middot; A Set in Five Parts &middot; Saturday, May 30, 2026<br>
+    Information and advocacy only. Not legal advice. Confirm every authority before relying on it.
+  </div>
+
+</div>
+</body>
+</html>

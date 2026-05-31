@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Make Them Answer — A Regulatory Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9dd;
+    --paper-2:#e6dfcf;
+    --ink:#15140f;
+    --ink-soft:#2a2820;
+    --muted:#6b6253;
+    --blood:#8a1c0f;
+    --redshade:#5e1209;
+    --rule:#15140f;
+    --grid:rgba(21,20,15,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:32px 32px;
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    font-optical-sizing:auto;
+    font-size:1.14rem;line-height:1.56;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative;z-index:2;max-width:47rem;margin:0 auto;padding:0 1.5rem 6rem;}
+
+  /* masthead */
+  .masthead{border-top:6px solid var(--ink);padding:1.4rem 0 1rem;margin-top:1.6rem;}
+  .kicker{
+    font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--blood);font-weight:600;
+    display:flex;align-items:center;gap:.85rem;
+  }
+  .kicker::after{content:"";flex:1;height:1px;background:var(--blood);opacity:.5;}
+  h1{
+    font-family:"Newsreader",serif;font-weight:600;font-style:italic;
+    font-size:clamp(2.3rem,6.5vw,3.7rem);line-height:1;letter-spacing:-.02em;margin:1.1rem 0 0;
+  }
+  .deck{
+    font-family:"Newsreader",serif;font-style:italic;font-size:1.24rem;line-height:1.45;
+    color:var(--ink-soft);margin:1.3rem 0 0;max-width:37rem;
+    border-left:3px solid var(--blood);padding-left:1.1rem;
+  }
+  .byline{
+    display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.6rem;padding:.8rem 0;
+    border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+    font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .controls{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.6rem 0 0;}
+  .btn{
+    font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+    background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:.65rem 1.1rem;
+    text-decoration:none;display:inline-block;
+  }
+  .btn:hover{background:var(--blood);border-color:var(--blood);}
+  .btn.ghost{background:transparent;color:var(--ink);}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper);}
+
+  article{margin-top:2.4rem;}
+  article p{margin:0 0 1.05rem;}
+  article p a{color:var(--blood);text-decoration:none;border-bottom:1px dotted var(--blood);}
+
+  .intro{font-size:1.2rem;}
+  .intro::first-letter{
+    font-family:"Newsreader",serif;font-weight:600;font-style:italic;
+    float:left;font-size:4.2rem;line-height:.72;padding:.45rem .5rem 0 0;color:var(--blood);
+  }
+
+  h2{
+    font-family:"Newsreader",serif;font-weight:600;font-style:italic;
+    font-size:1.7rem;line-height:1.1;margin:0;
+  }
+  /* step block */
+  .step{margin:2.6rem 0 0;padding-top:1.3rem;border-top:1px solid var(--rule);}
+  .step-num{
+    font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:600;
+    letter-spacing:.28em;text-transform:uppercase;color:var(--blood);
+    display:block;margin-bottom:.5rem;
+  }
+  .reach{
+    font-family:"JetBrains Mono",monospace;font-size:.78rem;line-height:1.6;
+    background:#f6f2e8;border:1px solid var(--rule);padding:.9rem 1.1rem;margin:1rem 0;
+  }
+  .reach b{color:var(--blood);}
+  h3{
+    font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:1.5rem 0 .5rem;
+  }
+  strong{font-weight:700;}
+  em{font-style:italic;}
+  ol,ul{padding-left:1.4rem;margin:0 0 1rem;}
+  li{margin-bottom:.55rem;}
+
+  /* example callout — clearly flagged as not-instruction */
+  .eg{
+    margin:1.1rem 0;padding:.9rem 1.1rem;
+    background:rgba(138,28,15,.06);border-left:3px solid var(--blood);
+    font-size:1.02rem;line-height:1.5;
+  }
+  .eg .tag{
+    font-family:"JetBrains Mono",monospace;font-size:.62rem;font-weight:600;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--blood);
+    display:block;margin-bottom:.4rem;
+  }
+
+  /* dark "say this" script box */
+  .script{
+    margin:1.1rem 0;padding:1.2rem 1.3rem;background:var(--ink);color:var(--paper);
+    border-left:6px solid var(--blood);
+  }
+  .script .tag{
+    font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.26em;
+    text-transform:uppercase;color:#d8d0bf;display:block;margin-bottom:.6rem;
+  }
+  .script p{font-family:"Newsreader",serif;font-style:italic;font-size:1.04rem;line-height:1.5;margin:0 0 .6rem;color:#f1ebdd;}
+  .script p:last-child{margin-bottom:0;}
+
+  .colophon{
+    margin-top:3rem;padding-top:1.2rem;border-top:6px double var(--ink);
+    font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);line-height:1.8;
+  }
+
+  @media (max-width:560px){ body{font-size:1.05rem;} .reach{font-size:.7rem;} }
+
+  @media print{
+    :root{--paper:#fff;--ink:#000;--muted:#333;--blood:#000;}
+    body{background:#fff;background-image:none;font-size:11pt;line-height:1.4;color:#000;}
+    body::before{display:none;}
+    .controls{display:none;}
+    .wrap{max-width:100%;padding:0;}
+    .reach{background:#fff;border:1px solid #000;}
+    .reach b{color:#000;}
+    .eg{background:none;border-left:2px solid #000;}
+    .eg .tag{color:#000;}
+    .script{background:#fff;color:#000;border-left:3px solid #000;}
+    .script .tag,.script p{color:#000;}
+    a{color:#000;}
+    .step,h2,h3{page-break-after:avoid;}
+    .script,.reach,.eg{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">The Carceral Economy &nbsp;&middot;&nbsp; The Playbook</div>
+    <h1>How to Make Them Answer</h1>
+    <p class="deck">The companies that bill you for contact with an incarcerated person are not unregulated. They just count on you not knowing who watches them. This is the list of who watches them, and exactly how to put your complaint in front of each one. It is free. You do not need a lawyer.</p>
+    <div class="byline">
+      <span>The Carceral Economy</span>
+      <span>A Regulatory Playbook</span>
+      <span>May 30, 2026</span>
+    </div>
+    <div class="controls">
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn ghost" href="index.html">&larr; Read the essay</a>
+    </div>
+  </header>
+
+  <article>
+
+    <p class="intro">Two companies, ViaPath (the old Global Tel*Link) and Securus, control roughly 80 percent of the phone and video market inside American jails and prisons. If you are loading money onto an account to talk to someone inside, you are almost certainly dealing with one of them, or with the smaller runner-up, ICSolutions. They are not a law unto themselves. The money you load is handled by a <strong>licensed money transmitter</strong>, which answers to a state banking regulator. The phone rates answer to the FCC. The seizure of your balance answers to a federal consumer agency that has <em>already</em> caught these companies doing exactly that. Below is how to reach each one.</p>
+
+    <p>A note before you start: a regulator's job is to act on patterns. One complaint is a data point. A hundred identical complaints is an investigation. You filing this is not a long shot, it is a brick in a wall other people are already building. Keep copies of everything. Write down the date and time of every call you make and the name of anyone you speak to. That record is your evidence.</p>
+
+    <!-- STEP 1 -->
+    <div class="step">
+      <span class="step-num">Step 1 &middot; Free &middot; Do this first</span>
+      <h2>Get the contract. It is public.</h2>
+      <p>The single most powerful document in this fight is the contract between the facility and the phone company. It names the kickback, the "commission" the jail or prison takes from every dollar you spend. It is a public record in almost every state, and a basic open-records request will pull it into the light. This is how the Alabama sheriff who pocketed inmate food money got caught: a reporter asked for the records.</p>
+      <p>You do not need a lawyer or a fee. You send a short written request to the records custodian of the county or state agency that runs the facility, under your state's open-records or public-information law.</p>
+      <div class="script">
+        <span class="tag">Say this — open-records request</span>
+        <p>"Under [your state]'s Public Records / Open Records Act, I request a copy of the current contract and any amendments between [the county or agency] and its inmate telephone, video, and electronic-messaging provider, including all schedules showing commission or site-commission rates. I request these records in electronic form. If any fee applies, please tell me the amount before processing."</p>
+      </div>
+      <p>Search <span class="reach"><b>[your state] public records request inmate phone contract</b></span> to find the right office and the exact name of your state's law. Many states require a response within a set number of business days.</p>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <span class="step-num">Step 2 &middot; Federal &middot; Same for everyone</span>
+      <h2>The CFPB: they already caught these companies.</h2>
+      <p>The money you deposit is held by a licensed money transmitter, and that makes it a consumer financial product the federal Consumer Financial Protection Bureau can act on. This is your strongest single shot, because the CFPB has <strong>already done it</strong>. On November 14, 2024, it ordered Global Tel*Link / ViaPath and its subsidiaries Telmate and TouchPay to return money and pay a penalty for seizing the balances of roughly 575,000 accounts that went inactive, the exact practice in their fine print.</p>
+      <p>If your balance was taken after a period of inactivity, if you were forced to deposit far more than the cost of what you were buying, or if you were charged for a message that was never delivered, that is the conduct the CFPB already found unlawful. A fresh complaint that it is <em>still happening</em> tells the regulator the company has not stopped.</p>
+      <h3>How to file</h3>
+      <ol>
+        <li>Go to the complaint portal: <span class="reach"><b>consumerfinance.gov/complaint</b></span></li>
+        <li>Choose the product category for money transfers / virtual currency / money services.</li>
+        <li>Name the company. For ViaPath-family accounts, the money is handled by <strong>TouchPay Holdings, LLC</strong> (it shares the federal license number NMLS #967396 and is owned by Global Tel*Link / ViaPath). For Securus-family accounts, name Securus and its payment arm. Name the brand on your account screen too (for example, "GettingOut").</li>
+        <li>Tell the story plainly with dates and dollar amounts: what you were required to deposit, what you actually spent, what was taken, and when.</li>
+      </ol>
+      <p>The company must respond, and the complaint becomes part of a public database regulators and reporters read.</p>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <span class="step-num">Step 3 &middot; State &middot; Find yours</span>
+      <h2>Your state's money-transmitter regulator.</h2>
+      <p>Holding your deposited money is a regulated activity called money transmission. The company needs a license in every state where it does it, and the regulator that issues that license can examine the company's books, which is power a customer-service line does not have. Every state has this office. It is usually called the <strong>Department of Banking</strong>, <strong>Department of Financial Institutions</strong>, or <strong>Department of Financial Regulation</strong>.</p>
+      <h3>Find your regulator and the company's license</h3>
+      <ol>
+        <li>Look the company up on the national license database: <span class="reach"><b>nmlsconsumeraccess.org</b></span> — search the company name or, for ViaPath/TouchPay, the number <b>967396</b>. This shows every state where it is licensed and the regulator for each.</li>
+        <li>Find your state's complaint channel: search <span class="reach"><b>[your state] money transmitter complaint</b></span> or <span class="reach"><b>[your state] department of banking consumer complaint</b></span>.</li>
+        <li>Most of these regulators require you to contact the company first, then escalate. The runaround you have probably already gotten on the phone <em>satisfies</em> that step, so write down when you called and what they told you.</li>
+      </ol>
+      <div class="eg">
+        <span class="tag">Worked example — find your own state's version</span>
+        TouchPay is headquartered in Dallas, so its home regulator is the Texas Department of Banking, which publishes a consumer-complaint email and address for money-transmission disputes. Your state has the equivalent office. The NMLS lookup above will name it for the state where you live.
+      </div>
+      <div class="script">
+        <span class="tag">Say this — to the state banking regulator</span>
+        <p>"I am filing a complaint against [company], a licensed money transmitter (NMLS #______), for [seizing my account balance after inactivity / forcing a minimum deposit far above the cost of service / refusing to refund unused or undelivered-message funds]. I contacted the company on [date] and [describe the response or runaround]. I am asking the department to examine this practice. Amount at issue: $____."</p>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step">
+      <span class="step-num">Step 4 &middot; Federal &middot; Same for everyone</span>
+      <h2>The FCC: for the call and video rates.</h2>
+      <p>The price per minute is the FCC's territory, under the Martha Wright-Reed Act. If you believe you or your family member has been overcharged for calls from a jail or prison, the FCC takes informal complaints for free, with no legal procedure and no fee.</p>
+      <h3>How to file</h3>
+      <ol>
+        <li>Go to <span class="reach"><b>consumercomplaints.fcc.gov</b></span></li>
+        <li>Choose <strong>Phone</strong>, then issue <strong>Billing</strong>, then sub-issue <strong>Incarcerated People</strong>.</li>
+        <li>Or call <strong>1-888-225-5322</strong> (1-888-CALL-FCC).</li>
+        <li>Describe the rate you were charged, the facility, and the provider.</li>
+      </ol>
+      <p>The provider is required to respond in writing, to you and the FCC, within 30 days when the complaint is served on them.</p>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step">
+      <span class="step-num">Step 5 &middot; State &middot; Find yours</span>
+      <h2>Unclaimed property and the Attorney General.</h2>
+      <p>Two more state-level levers, both free.</p>
+      <h3>Unclaimed property</h3>
+      <p>When a company holds money it cannot return to you, the law generally requires it to turn that money over to the state, which holds it for you to reclaim. It does not get to keep it. If your balance was "forfeited," that money may be owed to the state's unclaimed-property fund, or the company may be illegally keeping it. Search the national database for money already waiting for you, and report a company you believe is keeping what it should be turning over.</p>
+      <ul>
+        <li>Search for money owed to you: <span class="reach"><b>missingmoney.com</b></span> (the official multi-state database).</li>
+        <li>Report unreported property: search <span class="reach"><b>[your state] unclaimed property report a holder</b></span> — run by your state Comptroller or Treasurer.</li>
+      </ul>
+      <h3>State Attorney General — consumer protection</h3>
+      <p>Every state Attorney General has a consumer-protection division that takes complaints about deceptive business practices, such as a company publishing one refund promise on one page and "no refunds" on another. Search <span class="reach"><b>[your state] attorney general consumer complaint</b></span>.</p>
+    </div>
+
+    <!-- CLOSING -->
+    <div class="step">
+      <span class="step-num">The point</span>
+      <h2>Stack them.</h2>
+      <p>Do not pick one. The federal channels (CFPB, FCC) work for anyone in any state and should go out first. The state channels (banking regulator, unclaimed property, Attorney General) require you to find your own state's office, and the lookups above tell you how in two searches. The open-records request feeds all of them, because the contract is the proof.</p>
+      <p>None of this requires money you do not have. It requires a record, a few plainly written complaints, and the refusal to accept that the toll on a phone call home is a law of nature. It is not. It is a business model, and business models answer to regulators when enough people make them.</p>
+      <div class="controls" style="margin-top:1.6rem;">
+        <a class="btn ghost" href="1983.html">If you want to go further: the federal lawsuit template &rarr;</a>
+      </div>
+    </div>
+
+  </article>
+
+  <div class="colophon">
+    The Carceral Economy &middot; The Playbook &middot; Saturday, May 30, 2026<br>
+    Information only. Not legal advice. Agency processes and links change; confirm before relying on them.
+  </div>
+
+</div>
+</body>
+</html>
